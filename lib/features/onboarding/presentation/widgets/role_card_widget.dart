@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../../core/utils/app_colors.dart';
+import '../../../../core/utils/app_colors.dart';
 
 class RoleCardWidget extends StatelessWidget {
   final String title;
@@ -58,7 +58,6 @@ class RoleCardWidget extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 16.sp,
-                fontWeight: FontWeight.w500,
                 color: AppColors.textPrimary,
               ),
             ),

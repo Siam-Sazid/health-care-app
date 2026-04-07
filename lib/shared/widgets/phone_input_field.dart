@@ -60,7 +60,7 @@ class PhoneInputField extends StatelessWidget {
                 hintStyle: TextStyle(
                   fontFamily: 'Helvetica',
                   fontSize: 14.sp,
-                  color: AppColors.textHint,
+                  color: AppColors.textTertiary,
                 ),
                 contentPadding: EdgeInsets.symmetric(
                     horizontal: 12.w, vertical: 14.h),

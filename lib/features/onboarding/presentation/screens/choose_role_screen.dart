@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_images.dart';
 import '../../../../shared/widgets/primary_button.dart';
-import '../../../../shared/widgets/role_card_widget.dart';
+import '../widgets/role_card_widget.dart';
 import '../../domain/entities/role_entity.dart';
 import '../controller/onboarding_controller.dart';
 
@@ -31,7 +31,6 @@ class ChooseRoleScreen extends GetView<OnboardingController> {
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontSize: 18.sp,
-            fontWeight: FontWeight.w600,
             color: AppColors.textPrimary,
           ),
         ),
@@ -47,7 +46,6 @@ class ChooseRoleScreen extends GetView<OnboardingController> {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 15.sp,
-                fontWeight: FontWeight.w400,
                 color: AppColors.textPrimary,
               ),
             ),

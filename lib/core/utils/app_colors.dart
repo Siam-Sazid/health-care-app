@@ -36,8 +36,10 @@ class AppColors {
 
   // Primary colors
   static const Color primary = Color(0xFF1B759F);
-  static const Color primaryDark = Color(0xFF388E3C);
-  static const Color primaryLight = Color(0xFF81C784);
+  static const Color primary50 = Color(0xFFEEFAFD);
+
+//Secondary colors
+  static const Color secondary50 = Color(0xFFFDF6EF);
 
   // Green accents (from design)
   static const Color greenAccent = Color(0xFF00E676);
@@ -51,7 +53,9 @@ class AppColors {
   // Text colors
   static const Color textPrimary = Color(0xFF333333);
   static const Color textSecondary = Color(0xFF757575);
+  static const Color textTertiary = Color(0xFF777777);
   static const Color textHint = Color(0xFFBDBDBD);
+  static const Color textPrimaryAnother = Color(0xFF1A1A1A);
 
   // Custom text colors from design
   static const Color textDark = Color(0xFF000743); // Dark navy text
@@ -81,6 +85,7 @@ class AppColors {
   // Other colors
   static const Color error = Color(0xFFD32F2F);
   static const Color divider = Color(0xFFE0E0E0);
+
   static const Color transparent = Colors.transparent;
   static const Color red = Colors.red;
 
@@ -88,4 +93,17 @@ class AppColors {
   static Color grey400 = Colors.grey[400]!;
   static Color grey600 = Colors.grey[600]!;
   static Color grey700 = Colors.grey[700]!;
+
+  static const Color neutral800 = Color(0xFF606060);
+  static const Color neutral200 = Color(0xFFE8E8E8);
+  static const Color neutral1000 = Color(0xFF333333);
+//0xFF1A1A1A
+
+//red
+  static const Color red200 = Color(0xFFD00416);
+
+
+  //blue
+  static const Color blueLight = Color(0xFFDDE6FE);
+
 }

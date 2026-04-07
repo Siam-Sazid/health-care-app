@@ -21,7 +21,6 @@ class SplashScreen extends GetView<OnboardingController> {
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontSize: 24.sp,
-            fontWeight: FontWeight.w500,
             color: Colors.white,
           ),
         ),

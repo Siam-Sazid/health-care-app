@@ -88,7 +88,7 @@ class OnboardingController extends GetxController {
   }
 
   void onSignIn() {
-    Get.toNamed(RouteNames.login);
+    Get.toNamed(RouteNames.login, arguments: selectedRole.value);
   }
 
   void onCreateAccount() {
@@ -96,6 +96,6 @@ class OnboardingController extends GetxController {
   }
 
   void closeIntro() {
-    Get.toNamed(RouteNames.login);
+    Get.toNamed(RouteNames.login, arguments: selectedRole.value);
   }
 }

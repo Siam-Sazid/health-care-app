@@ -33,7 +33,6 @@ class EnterPhoneScreen extends GetView<AuthController> {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 22.sp,
-                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),

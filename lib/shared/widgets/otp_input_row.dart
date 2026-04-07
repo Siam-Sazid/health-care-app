@@ -34,7 +34,7 @@ class OtpInputRow extends StatelessWidget {
   }
 }
 
-class _OtpBox extends StatelessWidget {
+class _OtpBox extends StatefulWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final ValueChanged<String> onChanged;
@@ -46,35 +46,58 @@ class _OtpBox extends StatelessWidget {
   });
 
   @override
+  State<_OtpBox> createState() => _OtpBoxState();
+}
+
+class _OtpBoxState extends State<_OtpBox> {
+  @override
+  void initState() {
+    super.initState();
+    widget.focusNode.addListener(_onFocusChange);
+  }
+
+  void _onFocusChange() => setState(() {});
+
+  @override
+  void dispose() {
+    widget.focusNode.removeListener(_onFocusChange);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final isFocused = widget.focusNode.hasFocus;
     return Container(
-      width: 46.w,
-      height: 52.h,
+      width: 44.w,
+      height: 57.h,
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.divider),
+        border: Border.all(
+          color: isFocused ? AppColors.primary : AppColors.divider,
+          width: isFocused ? 1.5 : 1,
+        ),
         borderRadius: BorderRadius.circular(8.r),
         color: Colors.white,
       ),
-      child: Focus(
-        focusNode: focusNode,
-        child: TextField(
-          controller: controller,
-          maxLength: 1,
-          textAlign: TextAlign.center,
-          keyboardType: TextInputType.number,
-          onChanged: onChanged,
-          style: TextStyle(
-            fontFamily: 'Helvetica',
-            fontSize: 20.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
-          decoration: const InputDecoration(
-            counterText: '',
-            border: InputBorder.none,
-          ),
+      child: Center(child: TextField(
+        controller: widget.controller,
+        focusNode: widget.focusNode,
+        maxLength: 1,
+        textAlign: TextAlign.center,
+        keyboardType: TextInputType.number,
+        onChanged: widget.onChanged,
+        cursorColor: AppColors.textPrimaryAnother,
+        style: TextStyle(
+          fontFamily: 'Helvetica',
+          fontSize: 14.sp,
+          color: AppColors.textPrimaryAnother,
         ),
-      ),
+        decoration: InputDecoration(
+          counterText: '',
+          border: InputBorder.none,
+          contentPadding: EdgeInsets.zero,
+          isCollapsed: true,
+        ),
+      )),
     );
   }
 }

@@ -34,7 +34,6 @@ class PrimaryButton extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontSize: 15.sp,
-            fontWeight: FontWeight.w500,
             color: Colors.white,
           ),
         ),

@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import '../../../../../../core/utils/app_colors.dart';
+import '../controller/set_appointment_controller.dart';
+
+class DateSelectorWidget extends GetView<SetAppointmentController> {
+  const DateSelectorWidget({super.key});
+
+  static const _dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  String _dayName(DateTime date) => _dayNames[date.weekday - 1];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildMonthTabs(),
+        SizedBox(height: 12.h),
+        _buildDayRow(),
+      ],
+    );
+  }
+
+  Widget _buildMonthTabs() {
+    return Obx(() => SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(controller.months.length, (index) {
+              final isSelected = controller.selectedMonthIndex.value == index;
+              return GestureDetector(
+                onTap: () => controller.onMonthSelected(index),
+                child: Container(
+                  margin: EdgeInsets.only(right: 8.w),
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
+                  decoration: BoxDecoration(
+                    color: isSelected ? AppColors.primary : Colors.transparent,
+                    borderRadius: BorderRadius.circular(20.r),
+                    border: Border.all(
+                      color:
+                          isSelected ? AppColors.primary : AppColors.divider,
+                    ),
+                  ),
+                  child: Text(
+                    controller.months[index],
+                    style: TextStyle(
+                      fontFamily: 'Helvetica',
+                      fontSize: 12.sp,
+                      color: isSelected
+                          ? Colors.white
+                          : AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
+        ));
+  }
+
+  Widget _buildDayRow() {
+    return Obx(() {
+      final dates = controller.getDatesForSelectedMonth();
+      final selected = controller.selectedDate.value;
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: dates.map((date) {
+            final isSelected = date.day == selected.day &&
+                date.month == selected.month &&
+                date.year == selected.year;
+            return GestureDetector(
+              onTap: () => controller.onDateSelected(date),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeInOut,
+                margin: EdgeInsets.only(right: 8.w),
+                width: isSelected ? 72.w : 48.w,
+                height: isSelected ? 100.h : 76.h,
+                decoration: BoxDecoration(
+                  color: isSelected ? AppColors.primary : AppColors.neutral200,
+                  borderRadius: BorderRadius.circular(10.r),
+                  border: Border.all(
+                    color:
+                        isSelected ? AppColors.primary : AppColors.divider,
+                  ),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      '${date.day}',
+                      style: TextStyle(
+                        fontFamily: 'Helvetica',
+                        fontSize: isSelected ? 16.sp : 13.sp,
+                        color:
+                            isSelected ? Colors.white : AppColors.textPrimary,
+
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      _dayName(date),
+                      style: TextStyle(
+                        fontFamily: 'Helvetica',
+                        fontSize: 10.sp,
+                        color: isSelected
+                            ? Colors.white.withValues(alpha: 0.85)
+                            : AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }).toList(),
+        ),
+      );
+    });
+  }
+}

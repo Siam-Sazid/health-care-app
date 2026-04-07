@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../../shared/widgets/auth_text_field.dart';
+import '../../../../shared/widgets/custom_text_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../controller/auth_controller.dart';
 
@@ -33,12 +33,11 @@ class NewPasswordScreen extends GetView<AuthController> {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 22.sp,
-                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
             SizedBox(height: 24.h),
-            Obx(() => AuthTextField(
+            Obx(() => CustomTextField(
                   hintText: '••••••••••••',
                   controller: controller.newPasswordController,
                   isPassword: true,
@@ -47,7 +46,7 @@ class NewPasswordScreen extends GetView<AuthController> {
                       controller.toggleNewPasswordVisibility,
                 )),
             SizedBox(height: 14.h),
-            Obx(() => AuthTextField(
+            Obx(() => CustomTextField(
                   hintText: '••••••••••••',
                   controller: controller.confirmNewPasswordController,
                   isPassword: true,

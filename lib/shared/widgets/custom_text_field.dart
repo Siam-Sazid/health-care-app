@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../core/utils/app_colors.dart';
 
-class AuthTextField extends StatelessWidget {
+class CustomTextField extends StatelessWidget {
   final String? label;
   final bool isRequired;
   final TextEditingController? controller;
@@ -13,7 +13,7 @@ class AuthTextField extends StatelessWidget {
   final VoidCallback? onToggleVisibility;
   final int maxLines;
 
-  const AuthTextField({
+  const CustomTextField({
     super.key,
     this.label,
     this.isRequired = false,
@@ -38,7 +38,6 @@ class AuthTextField extends StatelessWidget {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 13.sp,
-                fontWeight: FontWeight.w500,
                 color: AppColors.textPrimary,
               ),
               children: [
@@ -57,6 +56,7 @@ class AuthTextField extends StatelessWidget {
           keyboardType: keyboardType,
           obscureText: isPassword && !isPasswordVisible,
           maxLines: isPassword ? 1 : maxLines,
+          cursorColor: Colors.black,
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontSize: 14.sp,
@@ -91,7 +91,7 @@ class AuthTextField extends StatelessWidget {
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                       size: 20.sp,
-                      color: AppColors.textSecondary,
+                      color: AppColors.textPrimary,
                     ),
                   )
                 : null,

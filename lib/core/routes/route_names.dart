@@ -7,6 +7,17 @@ class RouteNames {
   static const String chooseRole = '/choose-role';
   static const String onboardingIntro = '/onboarding-intro';
 
+  // Patient
+  static const String patientHome = '/patient-home';
+  static const String setAppointment = '/set-appointment';
+
+  // Payment
+  static const String paymentSummary = '/payment-summary';
+  static const String paymentMethod = '/payment-method';
+  static const String appointmentCategory = '/appointment-category';
+  static const String appointmentDoctorList = '/appointment-doctor-list';
+  static const String doctorDetail = '/doctor-detail';
+
   // Authentication
   static const String login = '/login';
   static const String signUp = '/sign-up';

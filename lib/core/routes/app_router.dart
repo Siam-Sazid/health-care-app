@@ -1,5 +1,17 @@
 import 'package:get/get.dart';
 import 'route_names.dart';
+import '../../features/patient/home/presentation/controller/patient_home_controller.dart';
+import '../../features/patient/home/presentation/screens/patient_home_screen.dart';
+import '../../features/patient/set_appointment/presentation/controller/set_appointment_controller.dart';
+import '../../features/patient/set_appointment/presentation/screens/set_appointment_screen.dart';
+import '../../features/payment/presentation/controller/payment_controller.dart';
+import '../../features/payment/presentation/screens/payment_summary_screen.dart';
+import '../../features/payment/presentation/screens/payment_method_screen.dart';
+import '../../features/patient/appointment_category/presentation/controller/appointment_category_controller.dart';
+import '../../features/patient/appointment_category/presentation/screens/appointment_category_screen.dart';
+import '../../features/patient/appointment_doctor_list/presentation/controller/appointment_doctor_list_controller.dart';
+import '../../features/patient/appointment_doctor_list/presentation/screens/appointment_doctor_list_screen.dart';
+import '../../features/patient/doctor_detail/presentation/screens/doctor_detail_screen.dart';
 import '../../features/authentication/presentation/screens/enter_phone_screen.dart';
 import '../../features/authentication/presentation/screens/fill_personal_info_screen.dart';
 import '../../features/authentication/presentation/screens/login_screen.dart';
@@ -16,6 +28,56 @@ class AppRouter {
   AppRouter._();
 
   static final routes = [
+    // ─── Patient ──────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.patientHome,
+      page: () => const PatientHomeScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PatientHomeController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.appointmentCategory,
+      page: () => const AppointmentCategoryScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => AppointmentCategoryController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.appointmentDoctorList,
+      page: () => const AppointmentDoctorListScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => AppointmentDoctorListController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.doctorDetail,
+      page: () => const DoctorDetailScreen(),
+    ),
+    GetPage(
+      name: RouteNames.setAppointment,
+      page: () => const SetAppointmentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => SetAppointmentController());
+      }),
+    ),
+
+    // ─── Payment ──────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.paymentSummary,
+      page: () => const PaymentSummaryScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PaymentController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.paymentMethod,
+      page: () => const PaymentMethodScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PaymentController());
+      }),
+    ),
+
     // ─── Onboarding ───────────────────────────────────────────
     GetPage(
       name: RouteNames.splash,

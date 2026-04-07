@@ -1,8 +1,8 @@
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
+import '../../../../shared/widgets/country_picker_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../controller/onboarding_controller.dart';
 
@@ -27,12 +27,17 @@ class LanguageSelectionScreen extends GetView<OnboardingController> {
                 style: TextStyle(
                   fontFamily: 'Helvetica',
                   fontSize: 15.sp,
-                  fontWeight: FontWeight.w400,
                   color: AppColors.textPrimary,
                 ),
               ),
               SizedBox(height: 12.h),
-              _buildLanguagePicker(),
+              CountryPickerField(
+                initialSelection: 'GB',
+                onChanged: (code) => controller.setLanguage(
+                  code.code ?? 'GB',
+                  code.name ?? 'United Kingdom',
+                ),
+              ),
               const Spacer(),
               PrimaryButton(
                 text: 'Continue',
@@ -78,45 +83,4 @@ class LanguageSelectionScreen extends GetView<OnboardingController> {
     );
   }
 
-  Widget _buildLanguagePicker() {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.divider),
-        borderRadius: BorderRadius.circular(8.r),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: CountryCodePicker(
-              onChanged: (CountryCode code) {
-                controller.setLanguage(
-                  code.code ?? 'GB',
-                  code.name ?? 'United Kingdom',
-                );
-              },
-              initialSelection: 'GB',
-              showCountryOnly: true,
-              showOnlyCountryWhenClosed: true,
-              showFlag: true,
-              alignLeft: true,
-              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.h),
-              textStyle: TextStyle(
-                fontFamily: 'Helvetica',
-                fontSize: 14.sp,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(right: 12.w),
-            child: Icon(
-              Icons.keyboard_arrow_down,
-              size: 22.sp,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 }

@@ -1,15 +1,41 @@
 class AppImages {
   AppImages._();
 
-  // Role selection
   static const String patient = 'assets/images/patients.svg';
   static const String doctor = 'assets/images/doctor.svg';
-
-  // Onboarding intro slides
+  static const String google = 'assets/images/Google.svg';
   static const String careAtYourFingertips =
       'assets/images/care_at_your_fingertips.png';
   static const String bookTalkEasily = 'assets/images/book_talk_easily.png';
-
-  // Shared
   static const String success = 'assets/images/success.png';
+
+  // Top services
+  static const String doctorConsultation =
+      'assets/images/doctor_consultation.png';
+  static const String labTest = 'assets/images/lab_test_icon.png';
+  static const String prescription = 'assets/images/prescription_icon.png';
+  static const String emergency = 'assets/images/emergency.svg';
+
+  // Mock doctors
+  static const String mockDoctor1 = 'assets/images/mock_doctors/doctor1.png';
+  static const String mockDoctor2 = 'assets/images/mock_doctors/doctor2.png';
+  static const String mockDoctor3 = 'assets/images/mock_doctors/doctor3.png';
+  static const String mockDoctor4 = 'assets/images/mock_doctors/doctor4.png';
+  static const String mockDoctor5 = 'assets/images/mock_doctors/doctor5.png';
+
+  // Payment method icons
+  static const String orangeMoney = 'assets/images/payment/orange_money.png';
+  static const String mtnMoney = 'assets/images/payment/mtn_money.png';
+  static const String cardPayment = 'assets/images/payment/card_payment.png';
+  static const String stripe = 'assets/images/payment/stripe.png';
+
+  // Appointment category icons
+  static const String categoryBrain =
+      'assets/images/mock_appoinments_category/brain.png';
+  static const String categoryGeneralPhysician =
+      'assets/images/mock_appoinments_category/general_physician.png';
+  static const String categoryLungs =
+      'assets/images/mock_appoinments_category/lungs.png';
+  static const String categoryStomach =
+      'assets/images/mock_appoinments_category/stomach.png';
 }

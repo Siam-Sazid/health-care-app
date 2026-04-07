@@ -66,7 +66,6 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
         style: TextStyle(
           fontFamily: 'Helvetica',
           fontSize: 18.sp,
-          fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
         ),
       ),
@@ -140,7 +139,6 @@ class _SlidePage extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Helvetica',
               fontSize: 20.sp,
-              fontWeight: FontWeight.w700,
               color: AppColors.textPrimary,
             ),
           ),
@@ -151,7 +149,6 @@ class _SlidePage extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Helvetica',
               fontSize: 13.sp,
-              fontWeight: FontWeight.w400,
               color: AppColors.textSecondary,
               height: 1.5,
             ),

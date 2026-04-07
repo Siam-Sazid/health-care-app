@@ -34,7 +34,6 @@ class OtpScreen extends GetView<AuthController> {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 22.sp,
-                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -65,7 +64,6 @@ class OtpScreen extends GetView<AuthController> {
                         fontFamily: 'Helvetica',
                         fontSize: 13.sp,
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
                       ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = controller.clearOtp,

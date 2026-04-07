@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../../shared/widgets/auth_divider.dart';
+import '../widgets/auth_divider.dart';
 import '../../../../shared/widgets/google_sign_in_button.dart';
 import '../../../../shared/widgets/phone_input_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
@@ -28,7 +28,6 @@ class SignUpScreen extends GetView<AuthController> {
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 22.sp,
-                fontWeight: FontWeight.w700,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -75,7 +74,6 @@ class SignUpScreen extends GetView<AuthController> {
                         fontFamily: 'Helvetica',
                         fontSize: 13.sp,
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
                       ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = controller.goToLogin,
@@ -120,16 +118,16 @@ class SignUpScreen extends GetView<AuthController> {
             GestureDetector(
               onTap: controller.toggleAgreement,
               child: Container(
-                width: 20.w,
-                height: 20.w,
+                width: 16.w,
+                height: 16.w,
                 margin: EdgeInsets.only(top: 1.h),
                 decoration: BoxDecoration(
                   color: controller.isAgreedToTerms.value
-                      ? AppColors.primary
+                      ? AppColors.neutral1000
                       : Colors.white,
                   border: Border.all(
                     color: controller.isAgreedToTerms.value
-                        ? AppColors.primary
+                        ? AppColors.neutral1000
                         : AppColors.divider,
                   ),
                   borderRadius: BorderRadius.circular(4.r),
@@ -155,7 +153,6 @@ class SignUpScreen extends GetView<AuthController> {
                       text: 'Terms of Service',
                       style: TextStyle(
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w500,
                       ),
                       recognizer: TapGestureRecognizer()..onTap = () {},
                     ),
@@ -164,7 +161,6 @@ class SignUpScreen extends GetView<AuthController> {
                       text: 'Privacy Policy',
                       style: TextStyle(
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w500,
                       ),
                       recognizer: TapGestureRecognizer()..onTap = () {},
                     ),

@@ -31,7 +31,6 @@ class OutlinedPrimaryButton extends StatelessWidget {
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontSize: 15.sp,
-            fontWeight: FontWeight.w500,
             color: AppColors.primary,
           ),
         ),

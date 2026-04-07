@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
-import '../../../../shared/widgets/auth_divider.dart';
-import '../../../../shared/widgets/auth_text_field.dart';
+import '../widgets/auth_divider.dart';
+import '../../../../shared/widgets/custom_text_field.dart';
 import '../../../../shared/widgets/google_sign_in_button.dart';
 import '../../../../shared/widgets/phone_input_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
@@ -28,8 +28,7 @@ class LoginScreen extends GetView<AuthController> {
               'Log in',
               style: TextStyle(
                 fontFamily: 'Helvetica',
-                fontSize: 22.sp,
-                fontWeight: FontWeight.w700,
+                fontSize: 20.sp,
                 color: AppColors.textPrimary,
               ),
             ),
@@ -38,7 +37,7 @@ class LoginScreen extends GetView<AuthController> {
               'Create an account or Log in to explore our app',
               style: TextStyle(
                 fontFamily: 'Helvetica',
-                fontSize: 13.sp,
+                fontSize: 12.sp,
                 color: AppColors.textSecondary,
               ),
             ),
@@ -49,7 +48,7 @@ class LoginScreen extends GetView<AuthController> {
                   controller.selectedDialCode.value = code,
             ),
             SizedBox(height: 14.h),
-            Obx(() => AuthTextField(
+            Obx(() => CustomTextField(
                   hintText: '••••••••••••',
                   controller: controller.passwordController,
                   isPassword: true,
@@ -58,14 +57,14 @@ class LoginScreen extends GetView<AuthController> {
                 )),
             SizedBox(height: 8.h),
             Align(
-              alignment: Alignment.centerRight,
+              alignment: Alignment.centerLeft,
               child: RichText(
                 text: TextSpan(
                   text: 'Forgot password?  ',
                   style: TextStyle(
                     fontFamily: 'Helvetica',
                     fontSize: 13.sp,
-                    color: AppColors.textSecondary,
+                    color: AppColors.neutral800,
                   ),
                   children: [
                     TextSpan(
@@ -74,7 +73,6 @@ class LoginScreen extends GetView<AuthController> {
                         fontFamily: 'Helvetica',
                         fontSize: 13.sp,
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
                       ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = controller.onForgotPassword,
@@ -97,7 +95,7 @@ class LoginScreen extends GetView<AuthController> {
                   style: TextStyle(
                     fontFamily: 'Helvetica',
                     fontSize: 13.sp,
-                    color: AppColors.textSecondary,
+                    color: AppColors.neutral800,
                   ),
                   children: [
                     TextSpan(
@@ -106,7 +104,6 @@ class LoginScreen extends GetView<AuthController> {
                         fontFamily: 'Helvetica',
                         fontSize: 13.sp,
                         color: AppColors.primary,
-                        fontWeight: FontWeight.w600,
                       ),
                       recognizer: TapGestureRecognizer()
                         ..onTap = controller.goToSignUp,
@@ -126,19 +123,16 @@ class LoginScreen extends GetView<AuthController> {
     return AppBar(
       backgroundColor: Colors.white,
       elevation: 0,
-      leading: GestureDetector(
-        onTap: () => Get.back(),
-        child: Icon(Icons.arrow_back_ios,
+      leading: IconButton(
+        onPressed: () => Get.back(),
+        icon: Icon(Icons.arrow_back_ios,
             size: 20.sp, color: AppColors.textPrimary),
       ),
       actions: [
-        GestureDetector(
-          onTap: () => Get.back(),
-          child: Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: Icon(Icons.close,
-                size: 22.sp, color: AppColors.textPrimary),
-          ),
+        IconButton(
+          onPressed: () => Get.back(),
+          icon: Icon(Icons.close,
+              size: 22.sp, color: AppColors.textPrimary),
         ),
       ],
     );

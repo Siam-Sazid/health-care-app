@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../core/routes/route_names.dart';
 import '../../../../shared/screens/success_screen.dart';
+import '../../../onboarding/domain/entities/role_entity.dart';
 
 enum OtpFlow { signUp, forgotPassword }
 
@@ -120,7 +121,11 @@ class AuthController extends GetxController {
   }
 
   void onLogin() {
-    // TODO: validate and login
+    final role = Get.arguments as RoleType?;
+    if (role == RoleType.patient) {
+      Get.offAllNamed(RouteNames.patientHome);
+    }
+    // TODO: handle doctor role navigation
   }
 
   // ─── Toggles ──────────────────────────────────────────────────

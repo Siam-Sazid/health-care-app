@@ -71,6 +71,8 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/images/mock_doctors/
+    - assets/images/mock_appoinments_category/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
