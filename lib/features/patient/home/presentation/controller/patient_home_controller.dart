@@ -24,8 +24,13 @@ class PatientHomeController extends GetxController {
   void onDoctorTapped(DoctorEntity doctor) =>
       Get.toNamed(RouteNames.doctorDetail, arguments: doctor);
 
-  void onServiceTapped(String service) =>
+  void onServiceTapped(String service) {
+    if (service == 'lab_test') {
+      Get.toNamed(RouteNames.labCategory);
+    } else {
       Get.toNamed(RouteNames.appointmentCategory);
+    }
+  }
 
   void _loadMockData() {
     const bio =

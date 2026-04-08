@@ -1,6 +1,8 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/routes/route_names.dart';
 import '../../../../../core/utils/app_images.dart';
+import '../../../../../shared/screens/success_screen.dart';
 import '../../../patient/doctor_detail/domain/entities/doctor_entity.dart';
 import '../../../patient/set_appointment/domain/entities/family_member_entity.dart';
 import '../../data/models/payment_method_model.dart';
@@ -42,10 +44,11 @@ class PaymentController extends GetxController {
         name: 'MTN Money',
         imagePath: AppImages.mtnMoney,
       ),
-      const PaymentMethodModel(
+       PaymentMethodModel(
         id: 'card_payment',
         name: 'Card Payment',
         imagePath: AppImages.cardPayment,
+        iconSize: 26.sp,
       ),
       const PaymentMethodModel(
         id: 'stripe',
@@ -69,8 +72,15 @@ class PaymentController extends GetxController {
 
   void onProceed() {
     if (selectedMethodId.value.isEmpty) return;
-    // Navigate to success or process payment
-    Get.offAllNamed(RouteNames.success);
+    Get.offAllNamed(
+      RouteNames.success,
+      arguments: const SuccessScreenArgs(
+        title: 'Succesfully Booked Yur Consultation',
+        subtitle: '',
+        buttonText: 'Back to My Appointment',
+        nextRoute: RouteNames.setAppointment,
+      ),
+    );
   }
 
   String get formattedDate {

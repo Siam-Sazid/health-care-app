@@ -26,4 +26,11 @@ class RouteNames {
   static const String newPassword = '/new-password';
   static const String fillPersonalInfo = '/fill-personal-info';
   static const String success = '/success';
+  static const String chat = '/chat';
+
+  // Lab Test
+  static const String labCategory = '/lab-category';
+  static const String labTestList = '/lab-test-list';
+  static const String labBookingCard = '/lab-booking-card';
+  static const String labCheckout = '/lab-checkout';
 }

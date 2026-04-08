@@ -47,9 +47,9 @@ class DoctorDetailScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(doctor.name, style: TextStyle(fontFamily: 'Helvetica', fontSize: 16.sp, color: AppColors.textPrimary)),
+                            Text(doctor.name, style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.neutral1000)),
                             SizedBox(height: 2.h),
-                            Text(doctor.specialty, style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: AppColors.textSecondary)),
+                            Text(doctor.specialty, style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.neutral800)),
                           ],
                         ),
                       ),
@@ -60,11 +60,11 @@ class DoctorDetailScreen extends StatelessWidget {
                             children: [
                               Icon(Icons.star, size: 14.sp, color: AppColors.rating),
                               SizedBox(width: 3.w),
-                              Text('${doctor.rating}(${doctor.reviewCount} reviews)', style: TextStyle(fontFamily: 'Helvetica', fontSize: 11.sp, color: AppColors.textSecondary)),
+                              Text('${doctor.rating}(${doctor.reviewCount} reviews)', style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textSecondary)),
                             ],
                           ),
                           SizedBox(height: 4.h),
-                          Text('\$${doctor.price.toInt()}', style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.primary)),
+                          Text('\$${doctor.price.toInt()}', style: TextStyle(fontFamily: 'Helvetica', fontSize: 16.sp, color: AppColors.secondary600)),
                         ],
                       ),
                     ],
@@ -91,11 +91,17 @@ class DoctorDetailScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Container(
-                        width: 38.w,
-                        height: 38.w,
-                        decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10.r)),
-                        child: Icon(Icons.chat_bubble_outline, size: 18.sp, color: AppColors.primary),
+                      GestureDetector(
+                        onTap: () => Get.toNamed(
+                          RouteNames.chat,
+                          arguments: doctor,
+                        ),
+                        child: Container(
+                          width: 56.w,
+                          height: 56.w,
+                          decoration: BoxDecoration(color: AppColors.neutral200, borderRadius: BorderRadius.circular(41073000.r)),
+                          child: Icon(Icons.chat_bubble_outline, size: 18.sp, color: AppColors.lightTeal),
+                        ),
                       ),
                     ],
                   ),
@@ -134,21 +140,27 @@ class _StatBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: 180.w,
+      height: 70.h,
       padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 12.w),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F9FF),
-        borderRadius: BorderRadius.circular(10.r),
+
+        borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: AppColors.divider),
       ),
       child: Row(
         children: [
-          Icon(icon, size: 20.sp, color: AppColors.primary),
+          Container(
+              width: 48.w,
+              height: 48.w,
+              decoration: BoxDecoration(color: AppColors.primary50, borderRadius: BorderRadius.circular(100.r)),
+              child: Icon(icon, size: 20.sp, color: AppColors.primary)),
           SizedBox(width: 8.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(value, style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textPrimary)),
-              Text(label, style: TextStyle(fontFamily: 'Helvetica', fontSize: 11.sp, color: AppColors.textSecondary)),
+              Text(value, style: TextStyle(fontFamily: 'Helvetica', fontSize: 16.sp, color: AppColors.neutral1000)),
+              Text(label, style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: AppColors.neutral800)),
             ],
           ),
         ],

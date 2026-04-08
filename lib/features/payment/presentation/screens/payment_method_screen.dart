@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -26,7 +27,7 @@ class PaymentMethodScreen extends GetView<PaymentController> {
           style: TextStyle(
             fontFamily: 'Helvetica',
             fontSize: 16.sp,
-            color: AppColors.textPrimary,
+            color: AppColors.neutral1000,
           ),
         ),
         centerTitle: true,
@@ -76,7 +77,7 @@ class PaymentMethodScreen extends GetView<PaymentController> {
                 color: AppColors.textPrimary,
               ),
             ),
-            Switch(
+            CupertinoSwitch(
               value: controller.savePaymentMethod.value,
               onChanged: controller.toggleSavePaymentMethod,
               activeColor: AppColors.primary,

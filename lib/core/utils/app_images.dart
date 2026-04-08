@@ -26,7 +26,7 @@ class AppImages {
   // Payment method icons
   static const String orangeMoney = 'assets/images/orange_money.svg';
   static const String mtnMoney = 'assets/images/mtn_money.png';
-  static const String cardPayment = 'assets/images/card_payment.png';
+  static const String cardPayment = 'assets/images/card_payment.svg';
   static const String stripe = 'assets/images/stripe.svg';
 
   // Appointment category icons

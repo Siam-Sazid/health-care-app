@@ -5,5 +5,6 @@ class PaymentMethodModel extends PaymentMethodEntity {
     required super.id,
     required super.name,
     required super.imagePath,
+    super.iconSize,
   });
 }

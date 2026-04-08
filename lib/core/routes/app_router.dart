@@ -23,6 +23,13 @@ import '../../features/onboarding/presentation/screens/language_selection_screen
 import '../../features/onboarding/presentation/screens/onboarding_intro_screen.dart';
 import '../../features/onboarding/presentation/screens/splash_screen.dart';
 import '../../shared/screens/success_screen.dart';
+import '../../features/message/presentation/screens/chat_screen.dart';
+import '../../features/message/presentation/controller/message_controller.dart';
+import '../../features/patient/lab_test/presentation/screens/lab_category_screen.dart';
+import '../../features/patient/lab_test/presentation/screens/lab_test_list_screen.dart';
+import '../../features/patient/lab_test/presentation/screens/lab_booking_card_screen.dart';
+import '../../features/patient/lab_test/presentation/screens/lab_checkout_screen.dart';
+import '../../features/patient/lab_test/presentation/controller/lab_test_controller.dart';
 
 class AppRouter {
   AppRouter._();
@@ -124,6 +131,36 @@ class AppRouter {
     GetPage(
       name: RouteNames.success,
       page: () => const SuccessScreen(),
+    ),
+
+    // ─── Message ──────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.chat,
+      page: () => const ChatScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MessageController());
+      }),
+    ),
+
+    // ─── Lab Test ─────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.labCategory,
+      page: () => const LabCategoryScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LabTestController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.labTestList,
+      page: () => const LabTestListScreen(),
+    ),
+    GetPage(
+      name: RouteNames.labBookingCard,
+      page: () => const LabBookingCardScreen(),
+    ),
+    GetPage(
+      name: RouteNames.labCheckout,
+      page: () => const LabCheckoutScreen(),
     ),
   ];
 }

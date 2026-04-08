@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../domain/entities/payment_method_entity.dart';
@@ -33,22 +34,18 @@ class PaymentMethodCardWidget extends GetView<PaymentController> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(6.r),
-                child: Image.asset(
-                  method.imagePath,
-                  width: 36.w,
-                  height: 36.w,
-                  fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => Container(
-                    width: 36.w,
-                    height: 36.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(6.r),
-                    ),
-                    child: Icon(Icons.payment,
-                        size: 20.sp, color: AppColors.primary),
-                  ),
-                ),
+                child:
+                method.imagePath.endsWith('.svg')
+                    ? SvgPicture.asset(method.imagePath, width: (method.iconSize ?? 36).w, height: (method.iconSize ?? 36).w, fit: BoxFit.contain)
+                    : Image.asset(method.imagePath, width: (method.iconSize ?? 36).w, height: (method.iconSize ?? 36).w, fit: BoxFit.contain,
+                      errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
+          return Container(
+          width: 36.w,
+          height: 36.w,
+          color: Colors.grey[300],
+          child: Icon(Icons.broken_image, size: 20.w),
+        );
+      },)
               ),
               SizedBox(width: 12.w),
               Expanded(

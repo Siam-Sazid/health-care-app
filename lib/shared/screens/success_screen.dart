@@ -46,7 +46,7 @@ class SuccessScreen extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: 'Helvetica',
                   fontSize: 20.sp,
-                  color: AppColors.textPrimary,
+                  color: AppColors.neutral1000,
                 ),
               ),
               if (args.subtitle != null) ...[
