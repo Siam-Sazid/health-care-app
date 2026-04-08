@@ -24,10 +24,10 @@ class AppImages {
   static const String mockDoctor5 = 'assets/images/mock_doctors/doctor5.png';
 
   // Payment method icons
-  static const String orangeMoney = 'assets/images/payment/orange_money.png';
-  static const String mtnMoney = 'assets/images/payment/mtn_money.png';
-  static const String cardPayment = 'assets/images/payment/card_payment.png';
-  static const String stripe = 'assets/images/payment/stripe.png';
+  static const String orangeMoney = 'assets/images/orange_money.svg';
+  static const String mtnMoney = 'assets/images/mtn_money.png';
+  static const String cardPayment = 'assets/images/card_payment.png';
+  static const String stripe = 'assets/images/stripe.svg';
 
   // Appointment category icons
   static const String categoryBrain =
