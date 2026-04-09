@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
+import '../../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../../shared/widgets/primary_button.dart';
 import '../controller/payment_controller.dart';
 
@@ -12,24 +13,7 @@ class PaymentSummaryScreen extends GetView<PaymentController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios,
-              size: 20.sp, color: AppColors.textPrimary),
-        ),
-        title: Text(
-          'Payment Summary',
-          style: TextStyle(
-            fontFamily: 'Helvetica',
-            fontSize: 16.sp,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        centerTitle: true,
-      ),
+      appBar: const CustomAppBar(title: 'Payment Summary'),
       body: Column(
         children: [
           Expanded(

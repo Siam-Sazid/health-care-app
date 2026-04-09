@@ -29,30 +29,12 @@ class TimeSlotWidget extends GetView<SetAppointmentController> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 10.w,
-                      height: 10.w,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: isSelected
-                            ? Colors.white
-                            : AppColors.textSecondary,
-                        border: isSelected
-                            ? null
-                            : Border.all(color: AppColors.textSecondary),
-                      ),
-                      child: isSelected
-                          ? Center(
-                              child: Container(
-                                width: 4.w,
-                                height: 4.w,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.primary,
-                                ),
-                              ),
-                            )
-                          : null,
+                    Icon(
+                      Icons.access_time,
+                      size: 14.sp,
+                      color: isSelected
+                          ? Colors.white
+                          : AppColors.textSecondary,
                     ),
                     SizedBox(width: 6.w),
                     Text(

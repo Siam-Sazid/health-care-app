@@ -38,4 +38,23 @@ class AppImages {
       'assets/images/mock_appoinments_category/lungs.png';
   static const String categoryStomach =
       'assets/images/mock_appoinments_category/stomach.png';
+
+  //Prescription
+  static const String attachmentIcon = 'assets/images/attachment_icon.svg';
+
+  //emergency
+  static const String ambulanceIcon = 'assets/images/ambulance_icon.svg';
+  static const String hospitalIcon = 'assets/images/hospital_icon.svg';
+  static const String urgentCallIcon = 'assets/images/urgent_call_icon.svg';
+
+
+//Bottom Nav Bar Icons
+  static const String homeIcon = 'assets/images/home_icon.svg';
+  static const String appointmentIcon = 'assets/images/appoinment_icon.svg';
+  static const String documentIcon = 'assets/images/document_icon.svg';
+  static const String profileIcon = 'assets/images/profile_icon.svg';
+
+  // Mock message / call users
+  static const String mockMessageUser1 = 'assets/images/mock_message_user/meassage1.png';
+  static const String mockMessageUser2 = 'assets/images/mock_message_user/message2.png';
 }

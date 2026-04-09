@@ -44,7 +44,7 @@ class PopularDoctorCardWidget extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 2.h),
-                  Text('\$${doctor.price.toInt()}', style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: AppColors.primary)),
+                  Text('\$${doctor.price.toInt()}', style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: AppColors.secondary600)),
                 ],
               ),
             ),

@@ -33,4 +33,17 @@ class RouteNames {
   static const String labTestList = '/lab-test-list';
   static const String labBookingCard = '/lab-booking-card';
   static const String labCheckout = '/lab-checkout';
+
+  // Prescription
+  static const String prescription = '/prescription';
+
+  // Emergency
+  static const String emergencyHelp = '/emergency-help';
+  static const String ambulanceList = '/ambulance-list';
+
+  // My Appointment
+  static const String myAppointment = '/my-appointment';
+
+  // Video Call
+  static const String videoCall = '/video-call';
 }

@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/routes/route_names.dart';
 import '../../../../../core/utils/app_colors.dart';
+import '../../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../../shared/widgets/primary_button.dart';
+import '../../../my_appointment/shared/widgets/review_rating_sheet.dart';
 import '../../domain/entities/doctor_entity.dart';
 
 class DoctorDetailScreen extends StatelessWidget {
@@ -11,27 +13,36 @@ class DoctorDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final doctor = Get.arguments as DoctorEntity;
+    final args = Get.arguments;
+    final DoctorEntity doctor;
+    final bool fromAppointment;
+    if (args is Map) {
+      doctor = args['doctor'] as DoctorEntity;
+      fromAppointment = args['fromAppointment'] as bool? ?? false;
+    } else {
+      doctor = args as DoctorEntity;
+      fromAppointment = false;
+    }
 
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios, size: 20.sp, color: AppColors.textPrimary),
-        ),
-        title: Text('Doctor Details', style: TextStyle(fontFamily: 'Helvetica', fontSize: 16.sp, color: AppColors.textPrimary)),
-        centerTitle: true,
-      ),
+      appBar: const CustomAppBar(title: 'Doctor Details'),
       body: Column(
         children: [
-          Container(
-            width: double.infinity,
-            height: 220.h,
-            color: AppColors.primary,
-            child: Image.asset(doctor.imagePath, fit: BoxFit.cover),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.sp),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
+                width: double.infinity,
+                height: 220.h,
+                color: AppColors.primary,
+                child: Image.asset(
+                  doctor.imagePath,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -116,13 +127,18 @@ class DoctorDetailScreen extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
-            child: PrimaryButton(
-              text: 'Book Appointment',
-              onPressed: () => Get.toNamed(
-                RouteNames.setAppointment,
-                arguments: doctor,
-              ),
-            ),
+            child: fromAppointment
+                ? PrimaryButton(
+                    text: 'Write your Review',
+                    onPressed: () => showReviewBottomSheet(context),
+                  )
+                : PrimaryButton(
+                    text: 'Book Appointment',
+                    onPressed: () => Get.toNamed(
+                      RouteNames.setAppointment,
+                      arguments: doctor,
+                    ),
+                  ),
           ),
         ],
       ),

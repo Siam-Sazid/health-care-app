@@ -38,6 +38,7 @@ class AppColors {
   static const Color primary = Color(0xFF1B759F);
   static const Color primary50 = Color(0xFFEEFAFD);
   static const Color primary800 = Color(0xFF204F6A);
+  static const Color primary200 = Color(0xFFAFE3F2);
 
 //Secondary colors
   static const Color secondary50 = Color(0xFFFDF6EF);

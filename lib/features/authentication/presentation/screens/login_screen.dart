@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../widgets/auth_divider.dart';
+import '../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
 import '../../../../shared/widgets/google_sign_in_button.dart';
 import '../../../../shared/widgets/phone_input_field.dart';
@@ -17,7 +18,14 @@ class LoginScreen extends GetView<AuthController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
+      appBar: CustomAppBar(
+        actions: [
+          IconButton(
+            onPressed: () => Get.back(),
+            icon: Icon(Icons.close, size: 22.sp, color: AppColors.textPrimary),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
@@ -119,22 +127,4 @@ class LoginScreen extends GetView<AuthController> {
     );
   }
 
-  PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 0,
-      leading: IconButton(
-        onPressed: () => Get.back(),
-        icon: Icon(Icons.arrow_back_ios,
-            size: 20.sp, color: AppColors.textPrimary),
-      ),
-      actions: [
-        IconButton(
-          onPressed: () => Get.back(),
-          icon: Icon(Icons.close,
-              size: 22.sp, color: AppColors.textPrimary),
-        ),
-      ],
-    );
-  }
 }

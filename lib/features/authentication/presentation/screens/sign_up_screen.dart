@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../widgets/auth_divider.dart';
+import '../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../shared/widgets/google_sign_in_button.dart';
 import '../../../../shared/widgets/phone_input_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
@@ -16,7 +17,17 @@ class SignUpScreen extends GetView<AuthController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
+      appBar: CustomAppBar(
+        actions: [
+          GestureDetector(
+            onTap: () => Get.back(),
+            child: Padding(
+              padding: EdgeInsets.only(right: 16.w),
+              child: Icon(Icons.close, size: 22.sp, color: AppColors.textPrimary),
+            ),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
@@ -86,28 +97,6 @@ class SignUpScreen extends GetView<AuthController> {
           ],
         ),
       ),
-    );
-  }
-
-  PreferredSizeWidget _buildAppBar() {
-    return AppBar(
-      backgroundColor: Colors.white,
-      elevation: 0,
-      leading: GestureDetector(
-        onTap: () => Get.back(),
-        child: Icon(Icons.arrow_back_ios,
-            size: 20.sp, color: AppColors.textPrimary),
-      ),
-      actions: [
-        GestureDetector(
-          onTap: () => Get.back(),
-          child: Padding(
-            padding: EdgeInsets.only(right: 16.w),
-            child: Icon(Icons.close,
-                size: 22.sp, color: AppColors.textPrimary),
-          ),
-        ),
-      ],
     );
   }
 

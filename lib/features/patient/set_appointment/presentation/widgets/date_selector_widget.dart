@@ -50,7 +50,7 @@ class DateSelectorWidget extends GetView<SetAppointmentController> {
                       fontSize: 12.sp,
                       color: isSelected
                           ? Colors.white
-                          : AppColors.textSecondary,
+                          : AppColors.textPrimary,
                     ),
                   ),
                 ),
@@ -73,42 +73,57 @@ class DateSelectorWidget extends GetView<SetAppointmentController> {
                 date.year == selected.year;
             return GestureDetector(
               onTap: () => controller.onDateSelected(date),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeInOut,
-                margin: EdgeInsets.only(right: 8.w),
-                width: isSelected ? 72.w : 48.w,
-                height: isSelected ? 100.h : 76.h,
-                decoration: BoxDecoration(
-                  color: isSelected ? AppColors.primary : AppColors.neutral200,
-                  borderRadius: BorderRadius.circular(10.r),
-                  border: Border.all(
-                    color:
-                        isSelected ? AppColors.primary : AppColors.divider,
-                  ),
-                ),
+              child: Padding(
+                padding: EdgeInsets.only(right: 8.w),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '${date.day}',
-                      style: TextStyle(
-                        fontFamily: 'Helvetica',
-                        fontSize: isSelected ? 16.sp : 13.sp,
-                        color:
-                            isSelected ? Colors.white : AppColors.textPrimary,
-
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      curve: Curves.easeInOut,
+                      width: isSelected ? 72.w : 48.w,
+                      height: isSelected ? 100.h : 76.h,
+                      decoration: BoxDecoration(
+                        color: isSelected ? AppColors.primary : AppColors.neutral200,
+                        borderRadius: BorderRadius.circular(10.r),
+                        border: Border.all(
+                          color: isSelected ? AppColors.primary200 : AppColors.divider,
+                          width: isSelected ? 2 : 1,
+                        ),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${date.day}',
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontSize: isSelected ? 16.sp : 13.sp,
+                              color: isSelected ? Colors.white : AppColors.textPrimary,
+                            ),
+                          ),
+                          SizedBox(height: 4.h),
+                          Text(
+                            _dayName(date),
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontSize: 10.sp,
+                              color: isSelected
+                                  ? Colors.white.withValues(alpha: 0.85)
+                                  : AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      _dayName(date),
-                      style: TextStyle(
-                        fontFamily: 'Helvetica',
-                        fontSize: 10.sp,
-                        color: isSelected
-                            ? Colors.white.withValues(alpha: 0.85)
-                            : AppColors.textSecondary,
+                    SizedBox(height: 6.h),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 6.w,
+                      height: 6.w,
+                      decoration: BoxDecoration(
+                        color: isSelected ? AppColors.primary : Colors.transparent,
+                        shape: BoxShape.circle,
                       ),
                     ),
                   ],

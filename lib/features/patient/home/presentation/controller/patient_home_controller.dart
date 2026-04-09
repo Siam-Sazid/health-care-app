@@ -17,7 +17,15 @@ class PatientHomeController extends GetxController {
     _loadMockData();
   }
 
-  void onNavTapped(int index) => currentNavIndex.value = index;
+  void onNavTapped(int index) {
+    currentNavIndex.value = index;
+    switch (index) {
+      case 1:
+        Get.toNamed(RouteNames.myAppointment)
+            ?.then((_) => currentNavIndex.value = 0);
+        break;
+    }
+  }
 
   void onSeeAllDoctors() => Get.toNamed(RouteNames.appointmentDoctorList);
 
@@ -27,6 +35,8 @@ class PatientHomeController extends GetxController {
   void onServiceTapped(String service) {
     if (service == 'lab_test') {
       Get.toNamed(RouteNames.labCategory);
+    } else if (service == 'prescription') {
+      Get.toNamed(RouteNames.prescription);
     } else {
       Get.toNamed(RouteNames.appointmentCategory);
     }

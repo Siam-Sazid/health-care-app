@@ -30,11 +30,11 @@ class _CreateFamilyMemberDialogState extends State<CreateFamilyMemberDialog> {
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _mobileController.dispose();
-    _emailController.dispose();
-    _ageController.dispose();
-    _relationshipController.dispose();
+    _nameController.clear();
+    _mobileController.clear();
+    _emailController.clear();
+    _ageController.clear();
+    _relationshipController.clear();
     super.dispose();
   }
 

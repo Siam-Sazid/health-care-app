@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../shared/widgets/country_picker_field.dart';
+import '../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../controller/auth_controller.dart';
@@ -14,23 +15,7 @@ class FillPersonalInfoScreen extends GetView<AuthController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios,
-              size: 20.sp, color: AppColors.textPrimary),
-        ),
-        title: Text(
-          'Fill up your Personal Info',
-          style: TextStyle(
-            fontFamily: 'Helvetica',
-            fontSize: 17.sp,
-            color: AppColors.textPrimary,
-          ),
-        ),
-      ),
+      appBar: const CustomAppBar(title: 'Fill up your Personal Info'),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(

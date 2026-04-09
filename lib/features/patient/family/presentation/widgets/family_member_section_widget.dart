@@ -27,7 +27,7 @@ class FamilyMemberSectionWidget extends StatelessWidget {
     return Obx(() {
       final member = selectedMember.value;
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           if (member != null) ...[
             FamilyMemberInfoCard(member: member),
@@ -41,15 +41,27 @@ class FamilyMemberSectionWidget extends StatelessWidget {
               onRemove: onRemove,
               onCreated: onCreated,
             )),
-            child: Text(
-              member == null ? 'Add Family Member' : 'Change Family Member',
-              style: TextStyle(
-                fontFamily: 'Helvetica',
-                fontSize: 13.sp,
-                color: AppColors.primary,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  member == null ? 'Add Family Member' : 'Change Family Member',
+                  style: TextStyle(
+                    fontFamily: 'Helvetica',
+                    fontSize: 13.sp,
+                    color: AppColors.primary,
+                  ),
+                ),
+                SizedBox(height: 1.h), // 👈 GAP between text & underline
+                Container(
+                  height: 1.5,
+                  width: 140.w, // 👈 adjust OR make dynamic
+                  color: AppColors.primary,
+                ),
+              ],
             ),
-          ),
+          )
         ],
       );
     });

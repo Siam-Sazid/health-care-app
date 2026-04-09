@@ -30,6 +30,15 @@ import '../../features/patient/lab_test/presentation/screens/lab_test_list_scree
 import '../../features/patient/lab_test/presentation/screens/lab_booking_card_screen.dart';
 import '../../features/patient/lab_test/presentation/screens/lab_checkout_screen.dart';
 import '../../features/patient/lab_test/presentation/controller/lab_test_controller.dart';
+import '../../features/patient/prescription/presentation/controller/prescription_controller.dart';
+import '../../features/patient/prescription/presentation/screens/prescription_screen.dart';
+import '../../features/patient/emergency/presentation/controller/emergency_controller.dart';
+import '../../features/patient/emergency/presentation/screens/emergency_help_screen.dart';
+import '../../features/patient/emergency/presentation/screens/ambulance_list_screen.dart';
+import '../../features/patient/my_appointment/presentation/controller/my_appointment_controller.dart';
+import '../../features/patient/my_appointment/presentation/screens/my_appointment_screen.dart';
+import '../../features/patient/video_call/presentation/controller/video_call_controller.dart';
+import '../../features/patient/video_call/presentation/screens/video_call_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -161,6 +170,48 @@ class AppRouter {
     GetPage(
       name: RouteNames.labCheckout,
       page: () => const LabCheckoutScreen(),
+    ),
+
+    // ─── Prescription ─────────────────────────────────────────
+    GetPage(
+      name: RouteNames.prescription,
+      page: () => const PrescriptionScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PrescriptionController());
+      }),
+    ),
+
+    // ─── Emergency ────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.emergencyHelp,
+      page: () => const EmergencyHelpScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => EmergencyController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.ambulanceList,
+      page: () => const AmbulanceListScreen(),
+    ),
+
+    // ─── My Appointment ───────────────────────────────────────
+    GetPage(
+      name: RouteNames.myAppointment,
+      page: () => const MyAppointmentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MyAppointmentController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+
+    // ─── Video Call ────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.videoCall,
+      page: () => const VideoCallScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => VideoCallController());
+      }),
     ),
   ];
 }

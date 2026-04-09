@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../../core/routes/route_names.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_images.dart';
 import '../../../../../shared/patients/widgets/appointment_card_widget.dart';
 import '../../../../../shared/patients/widgets/emergency_button_widget.dart';
 import '../../../../../shared/patients/widgets/popular_doctor_card_widget.dart';
 import '../../../../../shared/patients/widgets/service_card_widget.dart';
+import '../../../../../shared/widgets/custom_bottom_nav_bar.dart';
 import '../controller/patient_home_controller.dart';
 
 class PatientHomeScreen extends GetView<PatientHomeController> {
@@ -41,8 +43,13 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
           ],
         ),
       ),
-      floatingActionButton: const EmergencyButtonWidget(),
-      bottomNavigationBar: _buildBottomNav(),
+      floatingActionButton: EmergencyButtonWidget(
+        onPressed: () => Get.toNamed(RouteNames.emergencyHelp),
+      ),
+      bottomNavigationBar: Obx(() => CustomBottomNavBar(
+            currentIndex: controller.currentNavIndex.value,
+            onTap: controller.onNavTapped,
+          )),
     );
   }
 
@@ -148,31 +155,4 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
     );
   }
 
-  Widget _buildBottomNav() {
-    const items = [
-      {'icon': Icons.home_outlined, 'activeIcon': Icons.home, 'label': 'Home'},
-      {'icon': Icons.calendar_today_outlined, 'activeIcon': Icons.calendar_today, 'label': 'My appointment'},
-      {'icon': Icons.description_outlined, 'activeIcon': Icons.description, 'label': 'My Document'},
-      {'icon': Icons.person_outline, 'activeIcon': Icons.person, 'label': 'Profile'},
-    ];
-
-    return Obx(() => BottomNavigationBar(
-          currentIndex: controller.currentNavIndex.value,
-          onTap: controller.onNavTapped,
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: AppColors.primary,
-          unselectedItemColor: AppColors.textSecondary,
-          selectedLabelStyle: TextStyle(fontFamily: 'Helvetica', fontSize: 10.sp),
-          unselectedLabelStyle: TextStyle(fontFamily: 'Helvetica', fontSize: 10.sp),
-          elevation: 8,
-          items: items
-              .map((item) => BottomNavigationBarItem(
-                    icon: Icon(item['icon'] as IconData),
-                    activeIcon: Icon(item['activeIcon'] as IconData),
-                    label: item['label'] as String,
-                  ))
-              .toList(),
-        ));
-  }
 }

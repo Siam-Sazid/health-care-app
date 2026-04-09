@@ -31,7 +31,7 @@ class SelectFamilyMemberDialog extends StatelessWidget {
         padding: EdgeInsets.all(20.w),
         child: Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -77,6 +77,13 @@ class SelectFamilyMemberDialog extends StatelessWidget {
                   ),
                 ),
               ),
+
+            ),
+            //SizedBox(height: 1),
+            Container(
+              height: 1.5,
+              width: 120.w,
+              color: AppColors.primary,
             ),
             SizedBox(height: 12.h),
             Obx(() => PrimaryButton(
