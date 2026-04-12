@@ -5,7 +5,7 @@ import '../../data/models/chat_message_model.dart';
 import '../../domain/entities/chat_message_entity.dart';
 
 class MessageController extends GetxController {
-  late final DoctorEntity doctor;
+  late DoctorEntity doctor;
 
   final messages = <ChatMessageEntity>[].obs;
   final textController = TextEditingController();
@@ -15,7 +15,23 @@ class MessageController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    doctor = Get.arguments as DoctorEntity;
+    if (Get.arguments is DoctorEntity) {
+      doctor = Get.arguments as DoctorEntity;
+    } else {
+      doctor = const DoctorEntity(
+        id: '',
+        name: 'Patient',
+        specialty: 'Consultation',
+        rating: 0,
+        reviewCount: 0,
+        price: 0,
+        imagePath: '',
+        experienceYears: 0,
+        patientsCount: '',
+        workingTime: '',
+        biography: '',
+      );
+    }
     _loadMockMessages();
   }
 

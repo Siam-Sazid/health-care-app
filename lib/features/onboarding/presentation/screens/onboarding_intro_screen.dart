@@ -20,9 +20,9 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
             child: PageView.builder(
               controller: controller.pageController,
               onPageChanged: controller.onIntroPageChanged,
-              itemCount: controller.slides.length,
+              itemCount: OnboardingController.slides.length,
               itemBuilder: (context, index) {
-                final slide = controller.slides[index];
+                final slide = OnboardingController.slides[index];
                 return _SlidePage(
                   imagePath: slide.imagePath,
                   title: slide.title,
@@ -38,7 +38,7 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
             child: Column(
               children: [
                 PrimaryButton(
-                  text: 'Sign In',
+                  text: 'Log in',
                   onPressed: controller.onSignIn,
                 ),
                 SizedBox(height: 12.h),
@@ -94,7 +94,7 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
     return Obx(() {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(controller.slides.length, (index) {
+        children: List.generate(OnboardingController.slides.length, (index) {
           final isActive = controller.currentIntroPage.value == index;
           return AnimatedContainer(
             duration: const Duration(milliseconds: 300),

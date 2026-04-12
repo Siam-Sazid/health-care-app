@@ -19,7 +19,7 @@ class ChatInputBarWidget extends StatelessWidget {
             width: 40.w,
             height: 40.w,
             decoration: BoxDecoration(
-              color: AppColors.greyShade,
+              color: AppColors.paleGrey,
               shape: BoxShape.circle,
             ),
             child: Icon(

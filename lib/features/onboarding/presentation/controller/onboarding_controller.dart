@@ -17,29 +17,48 @@ class OnboardingController extends GetxController {
   final selectedRole = Rxn<RoleType>();
 
   // Intro slides
-  late final PageController pageController;
+  late PageController pageController;
   final currentIntroPage = 0.obs;
 
-  final slides = const [
+  static const _patientSlides = [
     OnboardingSlideEntity(
       imagePath: AppImages.careAtYourFingertips,
       title: 'Care at Your Fingertips',
-      subtitle:
-          'Book trusted doctors anytime, anywhere —\nfast, simple, and stress-free.',
+      subtitle: 'Book trusted doctors anytime, anywhere —\nfast, simple, and stress-free.',
     ),
     OnboardingSlideEntity(
       imagePath: AppImages.careAtYourFingertips,
       title: 'Care at Your Fingertips',
-      subtitle:
-          'Book trusted doctors anytime, anywhere —\nfast, simple, and stress-free.',
+      subtitle: 'Book trusted doctors anytime, anywhere —\nfast, simple, and stress-free.',
     ),
     OnboardingSlideEntity(
       imagePath: AppImages.bookTalkEasily,
       title: 'Find, Book & Talk Easily',
-      subtitle:
-          'Choose your doctor, pick a time, and\nconnect smoothly — even on low internet.',
+      subtitle: 'Choose your doctor, pick a time, and\nconnect smoothly — even on low internet.',
     ),
   ];
+
+  static const _doctorSlides = [
+    OnboardingSlideEntity(
+      imagePath: AppImages.doctorOnboard1,
+      title: 'Create Your Doctor Profile',
+      subtitle: 'Create a profile with your details so patients can find you.',
+    ),
+    OnboardingSlideEntity(
+      imagePath: AppImages.doctorOnboard2,
+      title: 'Set Your Time & Respond Easily',
+      subtitle: 'Set your consultation hours and handle patient messages easily in one place.',
+    ),
+    OnboardingSlideEntity(
+      imagePath: AppImages.doctorOnboard3,
+      title: 'Chat, Consult & Prescribe',
+      subtitle: 'Talk to patients live, offer consultations, and quickly send prescriptions after sessions.',
+    ),
+  ];
+
+  // Both static fields survive GetX controller recreation (fenix).
+  static List<OnboardingSlideEntity> slides = _patientSlides;
+  static RoleType? currentRole;
 
   @override
   void onInit() {
@@ -75,10 +94,18 @@ class OnboardingController extends GetxController {
   // Role
   void selectRole(RoleType role) {
     selectedRole.value = role;
+    currentRole = role;
+    slides = role == RoleType.doctor ? _doctorSlides : _patientSlides;
   }
 
   void continueFromChooseRole() {
     if (selectedRole.value == null) return;
+    currentIntroPage.value = 0;
+    // Dispose old controller and create a fresh one before the
+    // new PageView is built — jumpToPage would fail here since
+    // no PageView is attached yet.
+    pageController.dispose();
+    pageController = PageController();
     Get.offAllNamed(RouteNames.onboardingIntro);
   }
 

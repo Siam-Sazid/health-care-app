@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../../shared/widgets/primary_button.dart';
-import '../../shared/widgets/attachment_picker_widget.dart';
+import '../../../../../shared/widgets/attachment_picker_widget.dart';
 import '../controller/prescription_controller.dart';
 
 class PrescriptionScreen extends GetView<PrescriptionController> {
@@ -30,7 +30,7 @@ class PrescriptionScreen extends GetView<PrescriptionController> {
               ),
             ),
             SizedBox(height: 12.h),
-            AttachmentPickerWidget(
+            PickAttachmentWidget(
               attachmentPath: controller.attachmentPath,
               onTap: controller.pickAttachment,
             ),

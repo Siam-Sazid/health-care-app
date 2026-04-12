@@ -39,6 +39,11 @@ class AppImages {
   static const String categoryStomach =
       'assets/images/mock_appoinments_category/stomach.png';
 
+  // Doctor onboarding
+  static const String doctorOnboard1 = 'assets/images/doctor_onboard1.png';
+  static const String doctorOnboard2 = 'assets/images/doctor_onboard2.png';
+  static const String doctorOnboard3 = 'assets/images/doctor_onboard3.png';
+
   //Prescription
   static const String attachmentIcon = 'assets/images/attachment_icon.svg';
 
@@ -53,8 +58,16 @@ class AppImages {
   static const String appointmentIcon = 'assets/images/appoinment_icon.svg';
   static const String documentIcon = 'assets/images/document_icon.svg';
   static const String profileIcon = 'assets/images/profile_icon.svg';
+  static const String messageIcon = 'assets/images/message_icon.svg';
 
   // Mock message / call users
   static const String mockMessageUser1 = 'assets/images/mock_message_user/meassage1.png';
   static const String mockMessageUser2 = 'assets/images/mock_message_user/message2.png';
+
+  // Doctor message list patient avatars
+  static const String patientMessage1 = 'assets/images/patient_message1.png';
+  static const String patientMessage2 = 'assets/images/patient_message2.png';
+
+  // Legal
+  static const String legalIcon = 'assets/images/legal_icon.png';
 }

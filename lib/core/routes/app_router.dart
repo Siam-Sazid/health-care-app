@@ -37,8 +37,29 @@ import '../../features/patient/emergency/presentation/screens/emergency_help_scr
 import '../../features/patient/emergency/presentation/screens/ambulance_list_screen.dart';
 import '../../features/patient/my_appointment/presentation/controller/my_appointment_controller.dart';
 import '../../features/patient/my_appointment/presentation/screens/my_appointment_screen.dart';
-import '../../features/patient/video_call/presentation/controller/video_call_controller.dart';
-import '../../features/patient/video_call/presentation/screens/video_call_screen.dart';
+import '../../features/video_call/presentation/controller/video_call_controller.dart';
+import '../../features/video_call/presentation/screens/video_call_screen.dart';
+import '../../features/patient/my_document/presentation/controller/my_document_controller.dart';
+import '../../features/patient/my_document/presentation/screens/my_document_screen.dart';
+import '../../features/patient/my_document/presentation/screens/prescription_details_screen.dart';
+import '../../features/doctor/registration/presentation/controller/doctor_registration_controller.dart';
+import '../../features/doctor/registration/presentation/screens/doctor_fill_personal_info_screen.dart';
+import '../../features/doctor/registration/presentation/screens/doctor_license_upload_screen.dart';
+import '../../features/doctor/registration/presentation/screens/doctor_under_review_screen.dart';
+import '../../features/doctor/home/presentation/screens/doctor_home_screen.dart';
+import '../../features/doctor/home/presentation/screens/set_schedule_screen.dart';
+import '../../features/doctor/home/presentation/controller/doctor_home_controller.dart';
+import '../../features/doctor/my_appointment/presentation/controller/doctor_appointment_controller.dart';
+import '../../features/doctor/my_appointment/presentation/screens/doctor_appointment_screen.dart';
+import '../../features/doctor/my_appointment/presentation/screens/write_prescription_screen.dart';
+import '../../features/doctor/messages/presentation/controller/doctor_message_list_controller.dart';
+import '../../features/doctor/messages/presentation/screens/doctor_message_list_screen.dart';
+import '../../features/profile/presentation/controller/profile_controller.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/legal/presentation/controller/legal_controller.dart';
+import '../../features/legal/presentation/screens/legal_content_screen.dart';
+import '../../features/profile/presentation/controller/profile_details_controller.dart';
+import '../../features/profile/presentation/screens/profile_details_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -211,6 +232,126 @@ class AppRouter {
       page: () => const VideoCallScreen(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => VideoCallController());
+      }),
+    ),
+
+    // ─── Doctor Registration ───────────────────────────────────
+    GetPage(
+      name: RouteNames.doctorFillPersonalInfo,
+      page: () => const DoctorFillPersonalInfoScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => DoctorRegistrationController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.doctorLicenseUpload,
+      page: () => const DoctorLicenseUploadScreen(),
+    ),
+    GetPage(
+      name: RouteNames.doctorUnderReview,
+      page: () => const DoctorUnderReviewScreen(),
+    ),
+
+    // ─── Doctor Dashboard ──────────────────────────────────────
+    GetPage(
+      name: RouteNames.doctorHome,
+      page: () => const DoctorHomeScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => DoctorHomeController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+    GetPage(
+      name: RouteNames.setSchedule,
+      page: () => const SetScheduleScreen(),
+    ),
+
+    // ─── Doctor My Appointment ─────────────────────────────────
+    GetPage(
+      name: RouteNames.doctorMyAppointment,
+      page: () => const DoctorAppointmentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => DoctorAppointmentController());
+
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+    GetPage(
+      name: RouteNames.writePrescription,
+      page: () => const WritePrescriptionScreen(),
+    ),
+
+    // ─── Doctor Messages ───────────────────────────────────────
+    GetPage(
+      name: RouteNames.doctorMessages,
+      page: () => const DoctorMessageListScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => DoctorMessageListController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+
+    // ─── Profile (shared) ─────────────────────────────────────
+    GetPage(
+      name: RouteNames.profile,
+      page: () => const ProfileScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ProfileController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+
+    // ─── Profile Details ──────────────────────────────────────
+    GetPage(
+      name: RouteNames.profileDetails,
+      page: () => const ProfileDetailsScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ProfileDetailsController());
+      }),
+    ),
+
+    // ─── Legal ────────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.aboutUs,
+      page: () => const LegalContentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LegalController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.privacyPolicy,
+      page: () => const LegalContentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LegalController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.termsAndConditions,
+      page: () => const LegalContentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LegalController());
+      }),
+    ),
+
+    // ─── My Document ───────────────────────────────────────────
+    GetPage(
+      name: RouteNames.myDocument,
+      page: () => const MyDocumentScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MyDocumentController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+    GetPage(
+      name: RouteNames.prescriptionDetails,
+      page: () => const PrescriptionDetailsScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MyDocumentController());
       }),
     ),
   ];

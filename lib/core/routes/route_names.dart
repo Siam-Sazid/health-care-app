@@ -46,4 +46,35 @@ class RouteNames {
 
   // Video Call
   static const String videoCall = '/video-call';
+
+  // My Document
+  static const String myDocument = '/my-document';
+  static const String prescriptionDetails = '/prescription-details';
+
+  // Doctor Registration
+  static const String doctorFillPersonalInfo = '/doctor-fill-personal-info';
+  static const String doctorLicenseUpload = '/doctor-license-upload';
+  static const String doctorUnderReview = '/doctor-under-review';
+
+  // Doctor Dashboard
+  static const String doctorHome = '/doctor-home';
+  static const String setSchedule = '/set-schedule';
+
+  // Doctor My Appointment
+  static const String doctorMyAppointment = '/doctor-my-appointment';
+  static const String writePrescription = '/write-prescription';
+
+  // Doctor Messages
+  static const String doctorMessages = '/doctor-messages';
+
+  // Profile (shared — patient & doctor)
+  static const String profile = '/profile';
+
+  // Profile Details
+  static const String profileDetails = '/profile-details';
+
+  // Legal
+  static const String aboutUs = '/about-us';
+  static const String privacyPolicy = '/privacy-policy';
+  static const String termsAndConditions = '/terms-conditions';
 }

@@ -24,6 +24,14 @@ class PatientHomeController extends GetxController {
         Get.toNamed(RouteNames.myAppointment)
             ?.then((_) => currentNavIndex.value = 0);
         break;
+      case 2:
+        Get.toNamed(RouteNames.myDocument)
+            ?.then((_) => currentNavIndex.value = 0);
+        break;
+      case 3:
+        Get.toNamed(RouteNames.profile)
+            ?.then((_) => currentNavIndex.value = 0);
+        break;
     }
   }
 

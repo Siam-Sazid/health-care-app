@@ -43,6 +43,7 @@ class AppColors {
 //Secondary colors
   static const Color secondary50 = Color(0xFFFDF6EF);
   static const Color secondary600 = Color(0xFFD75A1F);
+  static const Color secondary500 = Color(0xFFE67229);
 
   // Green accents (from design)
   static const Color greenAccent = Color(0xFF00E676);
@@ -101,6 +102,8 @@ class AppColors {
   static const Color neutral800 = Color(0xFF606060);
   static const Color neutral200 = Color(0xFFE8E8E8);
   static const Color neutral1000 = Color(0xFF333333);
+  static const Color neutral50 = Color(0xFFF7F7F7);
+
 //0xFF1A1A1A
 
 //red
@@ -110,6 +113,7 @@ class AppColors {
   //blue
   static const Color blueLight = Color(0xFFDDE6FE);
   static const Color lightBlue = Color(0xFF5E9BC2);
+  static const Color steelBlue = Color(0xFF5E9BC2);
 
  // green
   static const Color green = Color(0xFF10B981);
@@ -119,5 +123,10 @@ class AppColors {
 
 
   //grey
-  static const Color greyShade = Color(0xFFE9E9E9);
+  static const Color paleGrey = Color(0xFFE9E9E9);
+  static const Color grey = Color(0xFF848484);
+
+
+  //orange
+  static const Color orange = Color(0xFFF59E0B);
 }

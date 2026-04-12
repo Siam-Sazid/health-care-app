@@ -19,8 +19,9 @@ class MyAppointmentScreen extends GetView<MyAppointmentController> {
       bottomNavigationBar: CustomBottomNavBar(
         currentIndex: 1,
         onTap: (index) {
-          if (index == 0) Get.back();
-          // Additional tabs can be wired here
+          if (index == 0) Get.offNamed(RouteNames.patientHome);
+          if (index == 2) Get.offNamed(RouteNames.myDocument);
+          if (index == 3) Get.offNamed(RouteNames.profile);
         },
       ),
       body: SafeArea(

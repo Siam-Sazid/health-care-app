@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../core/routes/route_names.dart';
 import '../../../../shared/screens/success_screen.dart';
 import '../../../onboarding/domain/entities/role_entity.dart';
+import '../../../onboarding/presentation/controller/onboarding_controller.dart';
 
 enum OtpFlow { signUp, forgotPassword }
 
@@ -93,7 +94,11 @@ class AuthController extends GetxController {
       orElse: () => OtpFlow.signUp,
     );
     if (flow == OtpFlow.signUp) {
-      Get.toNamed(RouteNames.fillPersonalInfo);
+      if (OnboardingController.currentRole == RoleType.doctor) {
+        Get.toNamed(RouteNames.doctorFillPersonalInfo);
+      } else {
+        Get.toNamed(RouteNames.fillPersonalInfo);
+      }
     } else {
       Get.toNamed(RouteNames.newPassword);
     }
@@ -113,7 +118,7 @@ class AuthController extends GetxController {
   }
 
   void onConfirmPersonalInfo() {
-    // TODO: navigate to home dashboard
+    Get.offAllNamed(RouteNames.patientHome);
   }
 
   void onLoginWithGoogle() {
@@ -122,10 +127,11 @@ class AuthController extends GetxController {
 
   void onLogin() {
     final role = Get.arguments as RoleType?;
-    if (role == RoleType.patient) {
+    if (role == RoleType.doctor) {
+      Get.offAllNamed(RouteNames.doctorHome);
+    } else {
       Get.offAllNamed(RouteNames.patientHome);
     }
-    // TODO: handle doctor role navigation
   }
 
   // ─── Toggles ──────────────────────────────────────────────────

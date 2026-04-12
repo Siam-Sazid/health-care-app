@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import '../../../../../core/utils/app_colors.dart';
-import '../../../../../core/utils/app_images.dart';
+import '../../core/utils/app_colors.dart';
+import '../../core/utils/app_images.dart';
 
-class AttachmentPickerWidget extends StatelessWidget {
+class PickAttachmentWidget extends StatelessWidget {
   final Rx<String?> attachmentPath;
   final VoidCallback onTap;
 
-  const AttachmentPickerWidget({
+  const PickAttachmentWidget({
     super.key,
     required this.attachmentPath,
     required this.onTap,
