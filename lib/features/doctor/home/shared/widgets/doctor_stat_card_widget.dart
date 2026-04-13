@@ -6,17 +6,21 @@ class DoctorStatCardWidget extends StatelessWidget {
   final IconData icon;
   final String title;
   final String value;
+  final VoidCallback? onTap;
 
   const DoctorStatCardWidget({
     super.key,
     required this.icon,
     required this.title,
     required this.value,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
       decoration: BoxDecoration(
         color: AppColors.white,
@@ -42,12 +46,12 @@ class DoctorStatCardWidget extends StatelessWidget {
             style: TextStyle(
               fontFamily: 'Helvetica',
               fontSize: 14.sp,
-
               color: AppColors.lightBlue,
             ),
           ),
         ],
       ),
+    ),
     );
   }
 }

@@ -92,35 +92,35 @@ class LoginScreen extends GetView<AuthController> {
             SizedBox(height: 24.h),
             PrimaryButton(text: 'Log in', onPressed: controller.onLogin),
             SizedBox(height: 20.h),
-            const AuthDivider(),
-            SizedBox(height: 16.h),
-            GoogleSignInButton(onPressed: controller.onLoginWithGoogle),
-            SizedBox(height: 24.h),
-            Center(
-              child: RichText(
-                text: TextSpan(
-                  text: "Don't have an account?  ",
-                  style: TextStyle(
-                    fontFamily: 'Helvetica',
-                    fontSize: 13.sp,
-                    color: AppColors.neutral800,
-                  ),
-                  children: [
-                    TextSpan(
-                      text: 'Sign Up',
-                      style: TextStyle(
-                        fontFamily: 'Helvetica',
-                        fontSize: 13.sp,
-                        color: AppColors.primary,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = controller.goToSignUp,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(height: 24.h),
+          //  const AuthDivider(),
+          //  SizedBox(height: 16.h),
+          //  GoogleSignInButton(onPressed: controller.onLoginWithGoogle),
+         //   SizedBox(height: 24.h),
+         //    Center(
+         //      child: RichText(
+         //        text: TextSpan(
+         //          text: "Don't have an account?  ",
+         //          style: TextStyle(
+         //            fontFamily: 'Helvetica',
+         //            fontSize: 13.sp,
+         //            color: AppColors.neutral800,
+         //          ),
+         //          children: [
+         //            TextSpan(
+         //              text: 'Sign Up',
+         //              style: TextStyle(
+         //                fontFamily: 'Helvetica',
+         //                fontSize: 13.sp,
+         //                color: AppColors.primary,
+         //              ),
+         //              recognizer: TapGestureRecognizer()
+         //                ..onTap = controller.goToSignUp,
+         //            ),
+         //          ],
+         //        ),
+         //      ),
+         //    ),
+         //    SizedBox(height: 24.h),
           ],
         ),
       ),

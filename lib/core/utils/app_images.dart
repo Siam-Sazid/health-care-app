@@ -68,6 +68,9 @@ class AppImages {
   static const String patientMessage1 = 'assets/images/patient_message1.png';
   static const String patientMessage2 = 'assets/images/patient_message2.png';
 
+  // Wallet
+  static const String noPayment = 'assets/images/no_payment.svg';
+
   // Legal
   static const String legalIcon = 'assets/images/legal_icon.png';
 }

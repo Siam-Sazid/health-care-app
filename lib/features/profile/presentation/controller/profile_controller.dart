@@ -2,6 +2,9 @@ import 'package:get/get.dart';
 import '../../../../core/routes/route_names.dart';
 import '../../../onboarding/domain/entities/role_entity.dart';
 import '../../../onboarding/presentation/controller/onboarding_controller.dart';
+import '../../../patient/family/data/models/family_member_model.dart';
+import '../../../patient/family/domain/entities/family_member_entity.dart';
+import '../../../patient/family/presentation/widgets/select_family_member_dialog.dart';
 import '../../data/repositories/profile_repository_impl.dart';
 import '../../domain/entities/profile_entity.dart';
 import '../../../legal/presentation/controller/legal_controller.dart';
@@ -12,12 +15,30 @@ class ProfileController extends GetxController {
   final _repo = ProfileRepositoryImpl();
   late final Rx<ProfileEntity> profile;
 
+  // Family members
+  final familyMembers = <FamilyMemberEntity>[].obs;
+  final selectedMember = Rx<FamilyMemberEntity?>(null);
+
   bool get isDoctor => OnboardingController.currentRole == RoleType.doctor;
 
   @override
   void onInit() {
     super.onInit();
     profile = Rx<ProfileEntity>(_repo.getProfile());
+    _loadDefaultFamilyMembers();
+  }
+
+  void _loadDefaultFamilyMembers() {
+    final self = FamilyMemberModel(
+      id: '1',
+      name: 'Tamim',
+      mobile: '+9901223333',
+      email: 'tamim@gmail.com',
+      age: 23,
+      relationship: 'Self',
+    );
+    familyMembers.add(self);
+    selectedMember.value = self;
   }
 
   void onNavTapped(int index) {
@@ -57,12 +78,39 @@ class ProfileController extends GetxController {
   void onEdit() => Get.toNamed(RouteNames.profileDetails);
 
   // Patient-only
-  void onFamilyMember() {}
-  void onPaymentMethod() => Get.toNamed(RouteNames.paymentMethod);
+  void onFamilyMember() {
+    Get.dialog(SelectFamilyMemberDialog(
+      familyMembers: familyMembers,
+      selectedMember: selectedMember,
+      onConfirm: _confirmMember,
+      onRemove: _removeFamilyMember,
+      onCreated: _addFamilyMember,
+    ));
+  }
+
+  void _confirmMember(FamilyMemberEntity member) {
+    selectedMember.value = member;
+    Get.back();
+  }
+
+  void _addFamilyMember(FamilyMemberEntity member) {
+    familyMembers.add(member);
+    selectedMember.value = member;
+  }
+
+  void _removeFamilyMember(String id) {
+    familyMembers.removeWhere((m) => m.id == id);
+    if (selectedMember.value?.id == id) {
+      selectedMember.value =
+          familyMembers.isNotEmpty ? familyMembers.first : null;
+    }
+  }
+
+  void onPaymentMethod() => Get.toNamed(RouteNames.savedPaymentMethods);
 
   // Doctor-only
-  void onMyWallet() {}
-  void onWebinar() {}
+  void onMyWallet() => Get.toNamed(RouteNames.wallet);
+  void onWebinar() => Get.toNamed(RouteNames.webinar);
 
   // Common
   void onChangePassword() => Get.toNamed(RouteNames.newPassword);

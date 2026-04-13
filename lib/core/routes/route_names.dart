@@ -14,6 +14,8 @@ class RouteNames {
   // Payment
   static const String paymentSummary = '/payment-summary';
   static const String paymentMethod = '/payment-method';
+  static const String savedPaymentMethods = '/saved-payment-methods';
+  static const String wallet = '/wallet';
   static const String appointmentCategory = '/appointment-category';
   static const String appointmentDoctorList = '/appointment-doctor-list';
   static const String doctorDetail = '/doctor-detail';
@@ -59,6 +61,8 @@ class RouteNames {
   // Doctor Dashboard
   static const String doctorHome = '/doctor-home';
   static const String setSchedule = '/set-schedule';
+  static const String webinar = '/webinar';
+  static const String earningWithdraw = '/earning-withdraw';
 
   // Doctor My Appointment
   static const String doctorMyAppointment = '/doctor-my-appointment';

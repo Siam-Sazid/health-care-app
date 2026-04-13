@@ -104,6 +104,7 @@ class DoctorHomeScreen extends GetView<DoctorHomeController> {
               icon: Icons.attach_money,
               title: 'Total Earning',
               value: earningsFormatted,
+              onTap: controller.onTotalEarningTapped,
             ),
           ),
           SizedBox(width: 12.w),

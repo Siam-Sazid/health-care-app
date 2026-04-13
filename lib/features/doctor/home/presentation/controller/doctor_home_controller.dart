@@ -64,6 +64,8 @@ class DoctorHomeController extends GetxController {
 
   void openSetSchedule() => Get.toNamed(RouteNames.setSchedule);
 
+  void onTotalEarningTapped() => Get.toNamed(RouteNames.earningWithdraw);
+
   void addSlot(String slot) {
     final current = List<String>.from(schedule.value.slots);
     if (current.contains(slot)) return;

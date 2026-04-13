@@ -5,8 +5,10 @@ import '../../features/patient/home/presentation/screens/patient_home_screen.dar
 import '../../features/patient/set_appointment/presentation/controller/set_appointment_controller.dart';
 import '../../features/patient/set_appointment/presentation/screens/set_appointment_screen.dart';
 import '../../features/payment/presentation/controller/payment_controller.dart';
+import '../../features/payment/presentation/controller/saved_payment_controller.dart';
 import '../../features/payment/presentation/screens/payment_summary_screen.dart';
 import '../../features/payment/presentation/screens/payment_method_screen.dart';
+import '../../features/payment/presentation/screens/saved_payment_methods_screen.dart';
 import '../../features/patient/appointment_category/presentation/controller/appointment_category_controller.dart';
 import '../../features/patient/appointment_category/presentation/screens/appointment_category_screen.dart';
 import '../../features/patient/appointment_doctor_list/presentation/controller/appointment_doctor_list_controller.dart';
@@ -60,6 +62,12 @@ import '../../features/legal/presentation/controller/legal_controller.dart';
 import '../../features/legal/presentation/screens/legal_content_screen.dart';
 import '../../features/profile/presentation/controller/profile_details_controller.dart';
 import '../../features/profile/presentation/screens/profile_details_screen.dart';
+import '../../features/doctor/webinar/presentation/controller/webinar_controller.dart';
+import '../../features/doctor/webinar/presentation/screens/webinar_screen.dart';
+import '../../features/doctor/earning/presentation/controller/earning_controller.dart';
+import '../../features/doctor/earning/presentation/screens/earning_screen.dart';
+import '../../features/payment/presentation/controller/wallet_controller.dart';
+import '../../features/payment/presentation/screens/wallet_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -112,6 +120,20 @@ class AppRouter {
       page: () => const PaymentMethodScreen(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => PaymentController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.savedPaymentMethods,
+      page: () => const SavedPaymentMethodsScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => SavedPaymentController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.wallet,
+      page: () => const WalletScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => WalletController());
       }),
     ),
 
@@ -265,6 +287,20 @@ class AppRouter {
     GetPage(
       name: RouteNames.setSchedule,
       page: () => const SetScheduleScreen(),
+    ),
+    GetPage(
+      name: RouteNames.webinar,
+      page: () => const WebinarScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => WebinarController());
+      }),
+    ),
+    GetPage(
+      name: RouteNames.earningWithdraw,
+      page: () => const EarningScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => EarningController());
+      }),
     ),
 
     // ─── Doctor My Appointment ─────────────────────────────────
