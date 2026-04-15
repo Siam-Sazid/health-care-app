@@ -1,4 +1,4 @@
-enum RoleType { patient, doctor }
+enum RoleType { patient, doctor, diaspora }
 
 class RoleEntity {
   final RoleType type;

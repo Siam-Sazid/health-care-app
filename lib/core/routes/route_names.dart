@@ -49,6 +49,11 @@ class RouteNames {
   // Video Call
   static const String videoCall = '/video-call';
 
+  // Diaspora
+  static const String diasporaMyAppointment = '/diaspora-my-appointment';
+  static const String diasporaMyDocument    = '/diaspora-my-document';
+  static const String consultationHistory = '/consultation-history';
+
   // My Document
   static const String myDocument = '/my-document';
   static const String prescriptionDetails = '/prescription-details';

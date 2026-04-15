@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../shared/widgets/custom_bottom_nav_bar.dart';
+import '../../../../../shared/widgets/diaspora_bottom_nav_bar.dart';
 import '../../../../../core/routes/route_names.dart';
 import '../../../../../shared/widgets/pick_attachment_widget.dart';
 import '../../../../../shared/widgets/camera_capture_card_widget.dart';
@@ -12,24 +13,29 @@ import '../../shared/widgets/vault_prescription_item_widget.dart';
 import '../controller/my_document_controller.dart';
 
 class MyDocumentScreen extends GetView<MyDocumentController> {
-  const MyDocumentScreen({super.key});
+  final bool isDiaspora;
+  const MyDocumentScreen({super.key, this.isDiaspora = false});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      bottomNavigationBar: CustomBottomNavBar(
-        currentIndex: 2,
-        onTap: (index) {
-          if (index == 0) {
-            Get.offNamed(RouteNames.patientHome);
-          } else if (index == 1) {
-            Get.offNamed(RouteNames.myAppointment);
-          } else if (index == 3) {
-            Get.offNamed(RouteNames.profile);
-          }
-        },
-      ),
+      bottomNavigationBar: isDiaspora
+          ? DiasporaBottomNavBar(
+              currentIndex: 1,
+              onTap: (index) {
+                if (index == 0) Get.offNamed(RouteNames.diasporaMyAppointment);
+                if (index == 2) Get.offNamed(RouteNames.profile);
+              },
+            )
+          : CustomBottomNavBar(
+              currentIndex: 2,
+              onTap: (index) {
+                if (index == 0) Get.offNamed(RouteNames.patientHome);
+                if (index == 1) Get.offNamed(RouteNames.myAppointment);
+                if (index == 3) Get.offNamed(RouteNames.profile);
+              },
+            ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

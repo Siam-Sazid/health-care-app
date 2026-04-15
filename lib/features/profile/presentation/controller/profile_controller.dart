@@ -19,7 +19,8 @@ class ProfileController extends GetxController {
   final familyMembers = <FamilyMemberEntity>[].obs;
   final selectedMember = Rx<FamilyMemberEntity?>(null);
 
-  bool get isDoctor => OnboardingController.currentRole == RoleType.doctor;
+  bool get isDoctor   => OnboardingController.currentRole == RoleType.doctor;
+  bool get isDiaspora => OnboardingController.currentRole == RoleType.diaspora;
 
   @override
   void onInit() {
@@ -46,31 +47,23 @@ class ProfileController extends GetxController {
     currentNavIndex.value = index;
     if (isDoctor) {
       switch (index) {
-        case 0:
-          Get.offNamed(RouteNames.doctorHome);
-          break;
-        case 1:
-          Get.offNamed(RouteNames.doctorMyAppointment);
-          break;
-        case 2:
-          Get.offNamed(RouteNames.doctorMessages);
-          break;
-        default:
-          break;
+        case 0: Get.offNamed(RouteNames.doctorHome); break;
+        case 1: Get.offNamed(RouteNames.doctorMyAppointment); break;
+        case 2: Get.offNamed(RouteNames.doctorMessages); break;
+        default: break;
+      }
+    } else if (isDiaspora) {
+      switch (index) {
+        case 0: Get.offNamed(RouteNames.diasporaMyAppointment); break;
+        case 1: Get.offNamed(RouteNames.diasporaMyDocument); break;
+        default: break;
       }
     } else {
       switch (index) {
-        case 0:
-          Get.offNamed(RouteNames.patientHome);
-          break;
-        case 1:
-          Get.offNamed(RouteNames.myAppointment);
-          break;
-        case 2:
-          Get.offNamed(RouteNames.myDocument);
-          break;
-        default:
-          break;
+        case 0: Get.offNamed(RouteNames.patientHome); break;
+        case 1: Get.offNamed(RouteNames.myAppointment); break;
+        case 2: Get.offNamed(RouteNames.myDocument); break;
+        default: break;
       }
     }
   }

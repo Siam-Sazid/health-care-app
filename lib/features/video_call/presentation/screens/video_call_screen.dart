@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -17,8 +18,17 @@ class VideoCallScreen extends GetView<VideoCallController> {
       body: SafeArea(
         child: Obx(() => Column(
               children: [
+                // Video area — expands to fill remaining space
                 Expanded(child: _buildVideoArea()),
+                // White controls panel — always visible in all states
                 _buildBottomPanel(),
+                // Dark pill input bar — only when chat is open,
+                // sits BELOW the controls panel (never hides it)
+                if (controller.isChatVisible.value)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 12.h),
+                    child: InCallChatInputBar(onClose: controller.toggleChat),
+                  ),
               ],
             )),
       ),
@@ -74,6 +84,7 @@ class VideoCallScreen extends GetView<VideoCallController> {
           bottom: 16.h,
           child: _buildYouInset(),
         ),
+        // Frosted-glass chat bubbles overlay when chat is open
         if (controller.isChatVisible.value)
           Positioned.fill(child: _buildChatBubblesOverlay()),
       ],
@@ -120,9 +131,9 @@ class VideoCallScreen extends GetView<VideoCallController> {
     ];
 
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: Alignment.bottomLeft,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
+        padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 20.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,19 +165,25 @@ class VideoCallScreen extends GetView<VideoCallController> {
           ),
         ),
         SizedBox(width: 8.w),
-        Container(
-          constraints: BoxConstraints(maxWidth: 220.w),
-          padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.92),
-            borderRadius: BorderRadius.circular(20.r),
-          ),
-          child: Text(
-            bubble.text,
-            style: TextStyle(
-              fontFamily: 'Helvetica',
-              fontSize: 13.sp,
-              color: AppColors.neutral1000,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+            child: Container(
+              constraints: BoxConstraints(maxWidth: 220.w),
+              padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 10.h),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.60),
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: Text(
+                bubble.text,
+                style: TextStyle(
+                  fontFamily: 'Helvetica',
+                  fontSize: 13.sp,
+                  color: AppColors.neutral1000,
+                ),
+              ),
             ),
           ),
         ),
@@ -175,10 +192,6 @@ class VideoCallScreen extends GetView<VideoCallController> {
   }
 
   Widget _buildBottomPanel() {
-    if (controller.isChatVisible.value) {
-      return InCallChatInputBar(onClose: controller.toggleChat);
-    }
-
     return Container(
       color: Colors.white,
       padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 28.h),

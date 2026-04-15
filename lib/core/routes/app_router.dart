@@ -41,6 +41,7 @@ import '../../features/patient/my_appointment/presentation/controller/my_appoint
 import '../../features/patient/my_appointment/presentation/screens/my_appointment_screen.dart';
 import '../../features/video_call/presentation/controller/video_call_controller.dart';
 import '../../features/video_call/presentation/screens/video_call_screen.dart';
+import '../../features/video_call/presentation/screens/consultation_history_screen.dart';
 import '../../features/patient/my_document/presentation/controller/my_document_controller.dart';
 import '../../features/patient/my_document/presentation/screens/my_document_screen.dart';
 import '../../features/patient/my_document/presentation/screens/prescription_details_screen.dart';
@@ -255,6 +256,30 @@ class AppRouter {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => VideoCallController());
       }),
+    ),
+    GetPage(
+      name: RouteNames.consultationHistory,
+      page: () => const ConsultationHistoryScreen(),
+    ),
+
+    // ─── Diaspora ──────────────────────────────────────────────
+    GetPage(
+      name: RouteNames.diasporaMyAppointment,
+      page: () => const MyAppointmentScreen(isDiaspora: true),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MyAppointmentController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
+    ),
+    GetPage(
+      name: RouteNames.diasporaMyDocument,
+      page: () => const MyDocumentScreen(isDiaspora: true),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MyDocumentController());
+      }),
+      transition: Transition.noTransition,
+      transitionDuration: Duration.zero,
     ),
 
     // ─── Doctor Registration ───────────────────────────────────

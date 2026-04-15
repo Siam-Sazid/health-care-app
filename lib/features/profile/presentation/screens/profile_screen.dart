@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../shared/widgets/custom_bottom_nav_bar.dart';
+import '../../../../shared/widgets/diaspora_bottom_nav_bar.dart';
 import '../../../doctor/home/shared/widgets/doctor_bottom_nav_bar.dart';
 import '../../shared/widgets/profile_menu_item_widget.dart';
 import '../../shared/widgets/profile_user_card_widget.dart';
@@ -71,15 +72,25 @@ class ProfileScreen extends GetView<ProfileController> {
             ],
           ),
         ),
-      bottomNavigationBar: Obx(() => controller.isDoctor
-          ? DoctorBottomNavBar(
-              currentIndex: controller.currentNavIndex.value,
-              onTap: controller.onNavTapped,
-            )
-          : CustomBottomNavBar(
-              currentIndex: controller.currentNavIndex.value,
-              onTap: controller.onNavTapped,
-            )),
+      bottomNavigationBar: Obx(() {
+        final idx = controller.currentNavIndex.value;
+        if (controller.isDoctor) {
+          return DoctorBottomNavBar(
+            currentIndex: idx,
+            onTap: controller.onNavTapped,
+          );
+        } else if (controller.isDiaspora) {
+          return DiasporaBottomNavBar(
+            currentIndex: 2,
+            onTap: controller.onNavTapped,
+          );
+        } else {
+          return CustomBottomNavBar(
+            currentIndex: idx,
+            onTap: controller.onNavTapped,
+          );
+        }
+      }),
     );
   }
 
@@ -93,6 +104,7 @@ class ProfileScreen extends GetView<ProfileController> {
         ],
       );
     }
+    if (controller.isDiaspora) return const SizedBox.shrink();
     return _buildMenuGroup([
       ProfileMenuItemWidget(title: 'Family Member', onTap: controller.onFamilyMember),
       ProfileMenuItemWidget(title: 'Payment Method', onTap: controller.onPaymentMethod),

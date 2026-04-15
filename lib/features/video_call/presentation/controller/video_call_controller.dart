@@ -1,9 +1,13 @@
 import 'dart:async';
 import 'package:get/get.dart';
+import '../../../../core/routes/route_names.dart';
+import '../../../onboarding/domain/entities/role_entity.dart';
+import '../../../onboarding/presentation/controller/onboarding_controller.dart';
 import '../../../patient/doctor_detail/domain/entities/doctor_entity.dart';
 
 class VideoCallController extends GetxController {
   late DoctorEntity doctor;
+  late bool isDoctor;
 
   final isCameraOn = false.obs;
   final isMicOn = true.obs;
@@ -22,9 +26,11 @@ class VideoCallController extends GetxController {
   void onInit() {
     super.onInit();
     if (Get.arguments is DoctorEntity) {
+      isDoctor = false;
       doctor = Get.arguments as DoctorEntity;
     } else {
       // Doctor side joining — show generic patient placeholder
+      isDoctor = true;
       doctor = const DoctorEntity(
         id: '',
         name: 'Patient',
@@ -51,5 +57,8 @@ class VideoCallController extends GetxController {
   void toggleCamera() => isCameraOn.toggle();
   void toggleMic() => isMicOn.toggle();
   void toggleChat() => isChatVisible.toggle();
-  void hangUp() => Get.back();
+  void hangUp() => Get.offNamed(
+        RouteNames.consultationHistory,
+        arguments: OnboardingController.currentRole ?? RoleType.patient,
+      );
 }

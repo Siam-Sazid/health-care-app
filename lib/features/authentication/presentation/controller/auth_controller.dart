@@ -129,6 +129,8 @@ class AuthController extends GetxController {
     final role = Get.arguments as RoleType?;
     if (role == RoleType.doctor) {
       Get.offAllNamed(RouteNames.doctorHome);
+    } else if (role == RoleType.diaspora) {
+      Get.offAllNamed(RouteNames.diasporaMyAppointment);
     } else {
       Get.offAllNamed(RouteNames.patientHome);
     }

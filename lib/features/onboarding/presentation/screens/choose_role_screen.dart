@@ -45,12 +45,46 @@ class ChooseRoleScreen extends GetView<OnboardingController> {
                   isSelected: controller.selectedRole.value == RoleType.doctor,
                   onTap: () => controller.selectRole(RoleType.doctor),
                 )),
-            const Spacer(),
+            SizedBox(height: 20.h),
             Obx(() => PrimaryButton(
                   text: 'Continue',
                   onPressed: controller.continueFromChooseRole,
                   isEnabled: controller.selectedRole.value != null,
                 )),
+            SizedBox(height: 14.h),
+            // Diaspora: selectable like patient/doctor but shows only a
+            // border (no background fill) when active, with inner padding
+            // acting as the gap between text and the border.
+            Obx(() {
+              final isSelected =
+                  controller.selectedRole.value == RoleType.diaspora;
+              return GestureDetector(
+                onTap: () => controller.selectRole(RoleType.diaspora),
+                child: IntrinsicWidth(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          'Join as a Diaspora',
+                          style: TextStyle(
+                            fontFamily: 'Helvetica',
+                            fontSize: 14.sp,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        SizedBox(height: 4.h),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          height: 1.5,
+                          color: isSelected
+                              ? AppColors.primary
+                              : Colors.transparent,
+                        ),
+                      ],
+                    ),
+                  ),
+              );
+            }),
             SizedBox(height: 24.h),
           ],
         ),

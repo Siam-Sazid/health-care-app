@@ -100,6 +100,11 @@ class OnboardingController extends GetxController {
 
   void continueFromChooseRole() {
     if (selectedRole.value == null) return;
+    // Diaspora skips onboarding intro and goes straight to login
+    if (selectedRole.value == RoleType.diaspora) {
+      Get.toNamed(RouteNames.login, arguments: RoleType.diaspora);
+      return;
+    }
     currentIntroPage.value = 0;
     // Dispose old controller and create a fresh one before the
     // new PageView is built — jumpToPage would fail here since

@@ -30,40 +30,36 @@ class _InCallChatInputBarState extends State<InCallChatInputBar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 28.h),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFF1A1A1A),
+        borderRadius: BorderRadius.circular(100.r),
+      ),
       child: Row(
         children: [
           Expanded(
-            child: Container(
-              height: 48.h,
-              decoration: BoxDecoration(
-                color: const Color(0xFF1A1A2E),
-                borderRadius: BorderRadius.circular(24.r),
-              ),
-              child: TextField(
-                controller: _controller,
-                style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: 'Write your Comment',
-                  hintStyle: TextStyle(
-                    fontFamily: 'Helvetica',
-                    fontSize: 13.sp,
-                    color: Colors.white54,
-                  ),
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 12.h),
+            child: TextField(
+              controller: _controller,
+              style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: Colors.white),
+              decoration: InputDecoration(
+                hintText: 'Write your Comment',
+                hintStyle: TextStyle(
+                  fontFamily: 'Helvetica',
+                  fontSize: 13.sp,
+                  color: Colors.white38,
                 ),
-                onSubmitted: (_) => _send(),
+                border: InputBorder.none,
+                contentPadding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 12.h),
               ),
+              onSubmitted: (_) => _send(),
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 12.w),
           GestureDetector(
             onTap: _send,
             child: Container(
-              height: 48.h,
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              height: 44.h,
+              padding: EdgeInsets.symmetric(horizontal: 22.w),
               decoration: BoxDecoration(
                 color: AppColors.primary,
                 borderRadius: BorderRadius.circular(24.r),
@@ -80,17 +76,17 @@ class _InCallChatInputBarState extends State<InCallChatInputBar> {
               ),
             ),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 10.w),
           GestureDetector(
             onTap: widget.onClose,
             child: Container(
-              width: 48.w,
-              height: 48.w,
+              width: 44.w,
+              height: 44.w,
               decoration: BoxDecoration(
-                color: AppColors.neutral200,
+                color: Colors.white.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.close, color: AppColors.neutral1000, size: 20.sp),
+              child: Icon(Icons.close, color: Colors.white, size: 20.sp),
             ),
           ),
         ],

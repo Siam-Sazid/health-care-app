@@ -4,26 +4,36 @@ import 'package:get/get.dart';
 import '../../../../../core/routes/route_names.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../shared/widgets/custom_bottom_nav_bar.dart';
+import '../../../../../shared/widgets/diaspora_bottom_nav_bar.dart';
 import '../../shared/widgets/appointment_tab_widget.dart';
 import '../../shared/widgets/past_appointment_card_widget.dart';
 import '../../shared/widgets/upcoming_appointment_card_widget.dart';
 import '../controller/my_appointment_controller.dart';
 
 class MyAppointmentScreen extends GetView<MyAppointmentController> {
-  const MyAppointmentScreen({super.key});
+  final bool isDiaspora;
+  const MyAppointmentScreen({super.key, this.isDiaspora = false});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      bottomNavigationBar: CustomBottomNavBar(
-        currentIndex: 1,
-        onTap: (index) {
-          if (index == 0) Get.offNamed(RouteNames.patientHome);
-          if (index == 2) Get.offNamed(RouteNames.myDocument);
-          if (index == 3) Get.offNamed(RouteNames.profile);
-        },
-      ),
+      bottomNavigationBar: isDiaspora
+          ? DiasporaBottomNavBar(
+              currentIndex: 0,
+              onTap: (index) {
+                if (index == 1) Get.offNamed(RouteNames.diasporaMyDocument);
+                if (index == 2) Get.offNamed(RouteNames.profile);
+              },
+            )
+          : CustomBottomNavBar(
+              currentIndex: 1,
+              onTap: (index) {
+                if (index == 0) Get.offNamed(RouteNames.patientHome);
+                if (index == 2) Get.offNamed(RouteNames.myDocument);
+                if (index == 3) Get.offNamed(RouteNames.profile);
+              },
+            ),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
