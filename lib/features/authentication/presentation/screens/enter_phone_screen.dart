@@ -22,7 +22,7 @@ class EnterPhoneScreen extends GetView<AuthController> {
           children: [
             SizedBox(height: 16.h),
             Text(
-              'Enter Email',
+              'Enter Phone Number',
               style: TextStyle(
                 fontFamily: 'Helvetica',
                 fontSize: 22.sp,

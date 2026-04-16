@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
+import '../../../../../core/utils/app_images.dart';
 import '../../shared/widgets/appointments_bar_chart_widget.dart';
 import '../../shared/widgets/doctor_bottom_nav_bar.dart';
 import '../../shared/widgets/doctor_stat_card_widget.dart';
@@ -81,11 +83,7 @@ class DoctorHomeScreen extends GetView<DoctorHomeController> {
                 ],
               ),
             ),
-            Icon(
-              Icons.notifications_outlined,
-              size: 24.sp,
-              color: AppColors.textSecondary,
-            ),
+            SvgPicture.asset(AppImages.notificationIcon, width: 18.w, height: 18.w),
           ],
         ),
       );

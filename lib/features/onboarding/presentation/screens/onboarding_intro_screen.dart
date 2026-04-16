@@ -15,26 +15,80 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
       backgroundColor: Colors.white,
       appBar: _buildAppBar(),
       body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(
-            child: PageView.builder(
-              controller: controller.pageController,
-              onPageChanged: controller.onIntroPageChanged,
-              itemCount: OnboardingController.slides.length,
-              itemBuilder: (context, index) {
-                final slide = OnboardingController.slides[index];
-                return _SlidePage(
-                  imagePath: slide.imagePath,
-                  title: slide.title,
-                  subtitle: slide.subtitle,
-                );
-              },
-            ),
-          ),
-          _buildPageIndicator(),
-          SizedBox(height: 20.h),
+          // Image-only PageView with a fixed height — no Expanded, so the
+          // text and indicator sit immediately below without any gap.
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: SizedBox(
+              height: 340.h,
+              child: PageView.builder(
+                controller: controller.pageController,
+                onPageChanged: (i) => controller.onIntroPageChanged(i),
+                itemCount: OnboardingController.slides.length,
+                itemBuilder: (context, index) {
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(20.r),
+                    child: Image.asset(
+                      OnboardingController.slides[index].imagePath,
+                      width: double.infinity,
+                      height: 340.h,
+                      fit: BoxFit.cover,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+          SizedBox(height: 24.h),
+          // Title + subtitle rendered outside the PageView so they sit
+          // directly above the indicator with no extra whitespace.
+          Obx(() {
+            final slide = OnboardingController
+                .slides[controller.currentIntroPage.value];
+            return Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Column(
+                children: [
+                  Text(
+                    slide.title,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Helvetica',
+                      fontSize: 20.sp,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  SizedBox(height: 10.h),
+                  Text(
+                    slide.subtitle,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontFamily: 'Helvetica',
+                      fontSize: 13.sp,
+                      color: AppColors.textSecondary,
+                      height: 1.5,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+          SizedBox(height: 16.h),
+          _buildPageIndicator(),
+          const Spacer(),
+          // Buttons container with primary50 background and top rounded corners.
+          Container(
+            height: 0.25.sh,
+            decoration: BoxDecoration(
+              color: AppColors.primary50,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(32.r),
+                topRight: Radius.circular(32.r),
+              ),
+            ),
+            padding: EdgeInsets.fromLTRB(20.w, 32.h, 20.w, 28.h),
             child: Column(
               children: [
                 PrimaryButton(
@@ -49,7 +103,6 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
               ],
             ),
           ),
-          SizedBox(height: 28.h),
         ],
       ),
     );
@@ -109,64 +162,5 @@ class OnboardingIntroScreen extends GetView<OnboardingController> {
         }),
       );
     });
-  }
-}
-
-class _SlidePage extends StatelessWidget {
-  final String imagePath;
-  final String title;
-  final String subtitle;
-
-  const _SlidePage({
-    required this.imagePath,
-    required this.title,
-    required this.subtitle,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SizedBox(height: 16.h),
-          _buildImageCard(),
-          SizedBox(height: 28.h),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'Helvetica',
-              fontSize: 20.sp,
-              color: AppColors.textPrimary,
-            ),
-          ),
-          SizedBox(height: 10.h),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: 'Helvetica',
-              fontSize: 13.sp,
-              color: AppColors.textSecondary,
-              height: 1.5,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildImageCard() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20.r),
-      child: Image.asset(
-        imagePath,
-        width: double.infinity,
-        height: 340.h,
-        fit: BoxFit.cover,
-      ),
-    );
   }
 }

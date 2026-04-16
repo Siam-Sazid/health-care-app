@@ -5,10 +5,24 @@ import '../../../../../core/utils/app_colors.dart';
 import '../../../../../shared/widgets/custom_app_bar.dart';
 import '../../../../../shared/widgets/primary_button.dart';
 import '../../../../../shared/widgets/attachment_picker_widget.dart';
+import '../../../../../shared/widgets/camera_capture_card_widget.dart';
 import '../controller/prescription_controller.dart';
 
 class PrescriptionScreen extends GetView<PrescriptionController> {
   const PrescriptionScreen({super.key});
+
+  Widget _buildOrDivider() {
+    return Center(
+      child: Text(
+        'OR',
+        style: TextStyle(
+          fontFamily: 'Helvetica',
+          fontSize: 13.sp,
+          color: AppColors.textSecondary,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,6 +57,10 @@ class PrescriptionScreen extends GetView<PrescriptionController> {
                 color: AppColors.neutral800,
               ),
             ),
+            SizedBox(height: 20.h),
+            _buildOrDivider(),
+            SizedBox(height: 12.h),
+            CameraCaptureCardWidget(onTap: controller.captureFromCamera),
             SizedBox(height: 20.h),
             Text(
               'Remarks',

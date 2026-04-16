@@ -22,7 +22,7 @@ class DependencyInjection {
     Get.lazyPut<MediaPickerService>(() => MediaPickerService(), fenix: true);
 
     // Controllers
-    Get.lazyPut<OnboardingController>(() => OnboardingController(), fenix: true);
+    Get.put<OnboardingController>(OnboardingController(), permanent: true);
     Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
     Get.lazyPut<PatientHomeController>(() => PatientHomeController(), fenix: true);
     Get.lazyPut<AppointmentCategoryController>(() => AppointmentCategoryController(), fenix: true);

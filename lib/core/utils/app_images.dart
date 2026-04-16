@@ -73,4 +73,7 @@ class AppImages {
 
   // Legal
   static const String legalIcon = 'assets/images/legal_icon.png';
+
+  // Notification
+  static const String notificationIcon = 'assets/images/Notification_icon.svg';
 }

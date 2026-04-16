@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import '../../../../../shared/dialogs/logout_dialog.dart';
 import '../../../../core/routes/route_names.dart';
 import '../../../onboarding/domain/entities/role_entity.dart';
 import '../../../onboarding/presentation/controller/onboarding_controller.dart';
@@ -113,6 +114,11 @@ class ProfileController extends GetxController {
   void onLanguage() => Get.toNamed(RouteNames.languageSelection);
 
   void onLogout() {
+    Get.dialog(LogoutDialog(onConfirm: _confirmLogout));
+  }
+
+  void _confirmLogout() {
+    Get.back();
     Get.offAllNamed(RouteNames.languageSelection);
   }
 }

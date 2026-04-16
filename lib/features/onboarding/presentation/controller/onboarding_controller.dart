@@ -64,12 +64,22 @@ class OnboardingController extends GetxController {
   void onInit() {
     super.onInit();
     pageController = PageController();
+    pageController.addListener(_onPageScrolled);
   }
 
   @override
   void onClose() {
+    pageController.removeListener(_onPageScrolled);
     pageController.dispose();
     super.onClose();
+  }
+
+  void _onPageScrolled() {
+    if (!pageController.hasClients) return;
+    final page = pageController.page?.round() ?? 0;
+    if (page != currentIntroPage.value) {
+      currentIntroPage.value = page;
+    }
   }
 
   // Splash
@@ -109,8 +119,10 @@ class OnboardingController extends GetxController {
     // Dispose old controller and create a fresh one before the
     // new PageView is built — jumpToPage would fail here since
     // no PageView is attached yet.
+    pageController.removeListener(_onPageScrolled);
     pageController.dispose();
     pageController = PageController();
+    pageController.addListener(_onPageScrolled);
     Get.offAllNamed(RouteNames.onboardingIntro);
   }
 

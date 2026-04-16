@@ -16,6 +16,13 @@ class PrescriptionController extends GetxController {
     attachmentPath.value = file.name;
   }
 
+  /// Opens the device camera and captures an image.
+  Future<void> captureFromCamera() async {
+    final file = await _mediaPicker.pickFromCamera();
+    if (file == null) return;
+    attachmentPath.value = file.name;
+  }
+
   void onSubmit() {
     Get.toNamed(RouteNames.success);
   }

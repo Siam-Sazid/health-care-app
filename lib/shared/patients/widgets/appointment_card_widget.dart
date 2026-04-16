@@ -13,20 +13,22 @@ String _formatDateTime(DateTime dt) {
 
 class AppointmentCardWidget extends StatelessWidget {
   final AppointmentEntity appointment;
+  final VoidCallback? onJoin;
 
-  const AppointmentCardWidget({super.key, required this.appointment});
+  const AppointmentCardWidget({super.key, required this.appointment, this.onJoin});
 
   @override
   Widget build(BuildContext context) {
     return appointment.type == AppointmentType.doctor
-        ? _DoctorAppointmentCard(appointment: appointment)
+        ? _DoctorAppointmentCard(appointment: appointment, onJoin: onJoin)
         : _ReminderCard(appointment: appointment);
   }
 }
 
 class _DoctorAppointmentCard extends StatelessWidget {
   final AppointmentEntity appointment;
-  const _DoctorAppointmentCard({required this.appointment});
+  final VoidCallback? onJoin;
+  const _DoctorAppointmentCard({required this.appointment, this.onJoin});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,15 @@ class _DoctorAppointmentCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.favorite_border, size: 20.sp, color: AppColors.textSecondary),
+          Container(
+            width: 40.w,
+            height: 40.w,
+            decoration: const BoxDecoration(
+              color: AppColors.primary50,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(Icons.favorite_border, size: 20.sp, color: AppColors.primary),
+          ),
           SizedBox(width: 10.w),
           Expanded(
             child: Column(
@@ -60,10 +70,13 @@ class _DoctorAppointmentCard extends StatelessWidget {
             ),
           ),
           SizedBox(width: 8.w),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
-            decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(20.r)),
-            child: Text('Join', style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: Colors.white)),
+          GestureDetector(
+            onTap: onJoin,
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
+              decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(20.r)),
+              child: Text('Join', style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: Colors.white)),
+            ),
           ),
         ],
       ),
@@ -82,6 +95,7 @@ class _ReminderCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primary50,
         borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.divider),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

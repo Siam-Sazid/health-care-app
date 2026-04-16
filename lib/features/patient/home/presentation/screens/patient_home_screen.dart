@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/routes/route_names.dart';
@@ -69,10 +70,10 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
           ),
           const Spacer(),
           Container(
-            width: 38.w,
-            height: 38.w,
-            decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: AppColors.divider)),
-            child: Icon(Icons.notifications_outlined, size: 20.sp, color: AppColors.textPrimary),
+            width: 24.w,
+            height: 24.w,
+          //  decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle, border: Border.all(color: AppColors.divider)),
+            child: SvgPicture.asset(AppImages.notificationIcon,),
           ),
         ],
       ),
@@ -83,7 +84,7 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Top services', style: TextStyle(fontFamily: 'Helvetica', fontSize: 15.sp, color: AppColors.textPrimary)),
+        Text('Top services', style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.textPrimary)),
         SizedBox(height: 12.h),
         SizedBox(
           height: 130.h,
@@ -92,7 +93,7 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
               Expanded(
                 child: ServiceCardLarge(
                   label: 'Doctor Consultation',
-                  imagePath: AppImages.doctorConsultation,
+                  imagePath: AppImages.mockDoctor1,
                   onTap: () => controller.onServiceTapped('consultation'),
                 ),
               ),
@@ -117,13 +118,16 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('Upcoming Appointments', style: TextStyle(fontFamily: 'Helvetica', fontSize: 15.sp, color: AppColors.textPrimary)),
+        Text('Upcoming Appointments', style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.textPrimary)),
         SizedBox(height: 12.h),
         Obx(() => Column(
               children: controller.appointments
                   .map((a) => Padding(
                         padding: EdgeInsets.only(bottom: 10.h),
-                        child: AppointmentCardWidget(appointment: a),
+                        child: AppointmentCardWidget(
+                          appointment: a,
+                          onJoin: () => Get.toNamed(RouteNames.videoCall),
+                        ),
                       ))
                   .toList(),
             )),
@@ -138,7 +142,7 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Popular Doctors', style: TextStyle(fontFamily: 'Helvetica', fontSize: 15.sp, color: AppColors.textPrimary)),
+            Text('Popular Doctors', style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.textPrimary)),
             GestureDetector(
               onTap: controller.onSeeAllDoctors,
               child: Text('See All', style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.primary)),

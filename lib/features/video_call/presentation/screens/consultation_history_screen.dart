@@ -61,8 +61,7 @@ class ConsultationHistoryScreen extends StatelessWidget {
                     _buildPrescriptionCard(),
                     SizedBox(height: 24.h),
                     _buildSaveButton(),
-                    // Diaspora has no "Back to Home" — the app bar back
-                    // button handles navigation back to their appointment screen
+
                     if (role != RoleType.diaspora) ...[
                       SizedBox(height: 14.h),
                       _buildBackToHome(role == RoleType.doctor),
@@ -78,7 +77,6 @@ class ConsultationHistoryScreen extends StatelessWidget {
     );
   }
 
-  // ── App bar ───────────────────────────────────────────────────────────────
 
   Widget _buildAppBar(RoleType role) {
     return Container(
@@ -106,7 +104,7 @@ class ConsultationHistoryScreen extends StatelessWidget {
     );
   }
 
-  // ── Hero card: checkmark + "Consultation Complete" ────────────────────────
+
 
   Widget _buildHeroCard() {
     return Container(
@@ -155,7 +153,6 @@ class ConsultationHistoryScreen extends StatelessWidget {
     );
   }
 
-  // ── Download prescription card ────────────────────────────────────────────
 
   Widget _buildDownloadCard() {
     return GestureDetector(

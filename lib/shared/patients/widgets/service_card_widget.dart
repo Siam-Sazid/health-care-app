@@ -29,7 +29,9 @@ class ServiceCardLarge extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: EdgeInsets.all(10.w),
-                child: Image.asset(imagePath, fit: BoxFit.contain),
+                child: ClipOval(
+                  child: Image.asset(imagePath, fit: BoxFit.cover),
+                ),
               ),
             ),
             Container(
@@ -90,12 +92,12 @@ class ServiceCardSmall extends StatelessWidget {
                 label,
                 style: TextStyle(
                   fontFamily: 'Helvetica',
-                  fontSize: 11.sp,
+                  fontSize: 12.sp,
                   color: AppColors.textPrimary,
                 ),
               ),
             ),
-            Image.asset(imagePath, width: 48.w, height: 48.h, fit: BoxFit.contain),
+            Image.asset(imagePath, width: 60.w, height: 45.h, fit: BoxFit.contain),
           ],
         ),
       ),
