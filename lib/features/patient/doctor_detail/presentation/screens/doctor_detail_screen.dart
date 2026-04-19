@@ -92,16 +92,24 @@ class DoctorDetailScreen extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('Working Time:', style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textPrimary)),
-                            SizedBox(height: 4.h),
-                            Text(doctor.workingTime, style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: AppColors.textSecondary)),
-                          ],
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Working Time:', style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textPrimary)),
+                          SizedBox(height: 4.h),
+                          Text(doctor.workingTime, style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textSecondary)),
+                        ],
                       ),
+                      SizedBox(width: 24.w),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Language:', style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textPrimary)),
+                          SizedBox(height: 4.h),
+                          Text(doctor.language, style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textSecondary)),
+                        ],
+                      ),
+                      const Spacer(),
                       GestureDetector(
                         onTap: () => Get.toNamed(
                           RouteNames.chat,
@@ -111,15 +119,15 @@ class DoctorDetailScreen extends StatelessWidget {
                           width: 56.w,
                           height: 56.w,
                           decoration: BoxDecoration(color: AppColors.neutral200, borderRadius: BorderRadius.circular(41073000.r)),
-                          child: Icon(Icons.chat_bubble_outline, size: 18.sp, color: AppColors.lightTeal),
+                          child: Icon(Icons.chat_bubble_outline, size: 20.sp, color: AppColors.lightTeal),
                         ),
                       ),
                     ],
                   ),
                   SizedBox(height: 16.h),
-                  Text('Biography:', style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textPrimary)),
+                  Text('Biography:', style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.textPrimary)),
                   SizedBox(height: 6.h),
-                  Text(doctor.biography, style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: AppColors.textSecondary, height: 1.6)),
+                  Text(doctor.biography, style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textSecondary, height: 1.6)),
                   SizedBox(height: 24.h),
                 ],
               ),

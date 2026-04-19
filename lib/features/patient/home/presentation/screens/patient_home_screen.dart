@@ -87,7 +87,7 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
         Text('Top services', style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.textPrimary)),
         SizedBox(height: 12.h),
         SizedBox(
-          height: 130.h,
+          height: 150.h,
           child: Row(
             children: [
               Expanded(
@@ -103,7 +103,7 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
                   children: [
                     Expanded(child: ServiceCardSmall(label: 'Lab Test', imagePath: AppImages.labTest, color: AppColors.secondary50, onTap: () => controller.onServiceTapped('lab_test'))),
                     SizedBox(height: 8.h),
-                    Expanded(child: ServiceCardSmall(label: 'Prescription', imagePath: AppImages.prescription, color: AppColors.blueLight, onTap: () => controller.onServiceTapped('prescription'))),
+                    Expanded(child: ServiceCardSmall(label: 'Prescription', imagePath: AppImages.prescription, color: AppColors.blueLight, showUploadBadge: true, onTap: () => controller.onServiceTapped('prescription'))),
                   ],
                 ),
               ),

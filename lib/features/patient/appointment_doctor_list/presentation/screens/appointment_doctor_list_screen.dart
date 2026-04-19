@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
+import '../../../../../shared/patients/widgets/popular_doctor_card_widget.dart';
 import '../../../../../shared/widgets/custom_app_bar.dart';
 import '../controller/appointment_doctor_list_controller.dart';
-import '../widgets/doctor_list_card_widget.dart';
 
 class AppointmentDoctorListScreen extends GetView<AppointmentDoctorListController> {
   const AppointmentDoctorListScreen({super.key});
@@ -40,7 +40,7 @@ class AppointmentDoctorListScreen extends GetView<AppointmentDoctorListControlle
                     itemCount: controller.filteredDoctors.length,
                     itemBuilder: (context, index) {
                       final doctor = controller.filteredDoctors[index];
-                      return DoctorListCardWidget(doctor: doctor, onTap: () => controller.onDoctorTapped(doctor));
+                      return PopularDoctorCardWidget(doctor: doctor, onTap: () => controller.onDoctorTapped(doctor));
                     },
                   )),
             ),

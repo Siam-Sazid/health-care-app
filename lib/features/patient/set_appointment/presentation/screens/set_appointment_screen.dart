@@ -15,6 +15,8 @@ import '../widgets/time_slot_widget.dart';
 class SetAppointmentScreen extends GetView<SetAppointmentController> {
   const SetAppointmentScreen({super.key});
 
+  static final _yearKey = GlobalKey();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,6 +26,7 @@ class SetAppointmentScreen extends GetView<SetAppointmentController> {
         children: [
           Expanded(
             child: SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
               padding:
                   EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
               child: Column(
@@ -33,7 +36,26 @@ class SetAppointmentScreen extends GetView<SetAppointmentController> {
                   SizedBox(height: 10.h),
                   FeesInfoCardWidget(price: controller.doctor.price),
                   SizedBox(height: 20.h),
-                  _sectionTitle('Select Date'),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _sectionTitle('Select Date & Time'),
+                      Obx(() => GestureDetector(
+                            key: _yearKey,
+                            onTap: () => _pickYear(context),
+                            child: Row(
+                              children: [
+                                Text(
+                                  '${controller.selectedYear.value}',
+                                  style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textSecondary),
+                                ),
+                                SizedBox(width: 4.w),
+                                Icon(Icons.keyboard_arrow_down, size: 16.sp, color: AppColors.textSecondary),
+                              ],
+                            ),
+                          )),
+                    ],
+                  ),
                   SizedBox(height: 10.h),
                   const DateSelectorWidget(),
                   SizedBox(height: 20.h),
@@ -90,12 +112,42 @@ class SetAppointmentScreen extends GetView<SetAppointmentController> {
   Widget _sectionTitle(String title) {
     return Text(
       title,
-      style: TextStyle(
-        fontFamily: 'Helvetica',
-        fontSize: 18.sp,
-        color: AppColors.textPrimary,
-
-      ),
+      style: TextStyle(fontFamily: 'Helvetica', fontSize: 18.sp, color: AppColors.textPrimary),
     );
+  }
+
+  Future<void> _pickYear(BuildContext context) async {
+    final renderBox = _yearKey.currentContext?.findRenderObject() as RenderBox?;
+    if (renderBox == null) return;
+    final offset = renderBox.localToGlobal(Offset.zero);
+    final size = renderBox.size;
+
+    final now = DateTime.now();
+    final years = List.generate(6, (i) => now.year + i);
+
+    final selected = await showMenu<int>(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        offset.dx,
+        offset.dy + size.height + 4,
+        offset.dx + size.width,
+        0,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+      elevation: 4,
+      items: years
+          .map((y) => PopupMenuItem<int>(
+                value: y,
+                height: 36.h,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Text(
+                  '$y',
+                  style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textPrimary),
+                ),
+              ))
+          .toList(),
+    );
+
+    if (selected != null) controller.onYearSelected(selected);
   }
 }

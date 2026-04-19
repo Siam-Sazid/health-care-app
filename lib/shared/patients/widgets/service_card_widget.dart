@@ -66,6 +66,7 @@ class ServiceCardSmall extends StatelessWidget {
   final String imagePath;
   final VoidCallback onTap;
   final Color color;
+  final bool showUploadBadge;
 
   const ServiceCardSmall({
     super.key,
@@ -73,6 +74,7 @@ class ServiceCardSmall extends StatelessWidget {
     required this.imagePath,
     required this.onTap,
     this.color = AppColors.secondary50,
+    this.showUploadBadge = false,
   });
 
   @override
@@ -84,22 +86,82 @@ class ServiceCardSmall extends StatelessWidget {
           color: color,
           borderRadius: BorderRadius.circular(6.r),
         ),
-        child: Row(
-          children: [
-            SizedBox(width: 10.w),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontFamily: 'Helvetica',
-                  fontSize: 12.sp,
-                  color: AppColors.textPrimary,
-                ),
+        child: showUploadBadge
+            ? Stack(
+                children: [
+                  // Label at bottom-left, image on right
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(left: 10.w,),
+                          child: Text(
+                            label,
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontSize: 12.sp,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Image.asset(imagePath, width: 60.w, height: 45.h, fit: BoxFit.contain),
+                    ],
+                  ),
+                  // Upload badge at top-left
+                  Positioned(
+                    top: 7.h,
+                    left: 8.w,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 14.w,
+                            height: 14.w,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(Icons.add, size: 10.sp, color: AppColors.primary),
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            'Upload',
+                            style: TextStyle(
+                              fontFamily: 'Helvetica',
+                              fontSize: 10.sp,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Row(
+                children: [
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: TextStyle(
+                        fontFamily: 'Helvetica',
+                        fontSize: 12.sp,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                  ),
+                  Image.asset(imagePath, width: 60.w, height: 45.h, fit: BoxFit.contain),
+                ],
               ),
-            ),
-            Image.asset(imagePath, width: 60.w, height: 45.h, fit: BoxFit.contain),
-          ],
-        ),
       ),
     );
   }

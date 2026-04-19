@@ -12,6 +12,7 @@ class DoctorModel extends DoctorEntity {
     required super.experienceYears,
     required super.patientsCount,
     required super.workingTime,
+    super.language = 'English',
     required super.biography,
   });
 }

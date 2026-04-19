@@ -14,18 +14,20 @@ class PopularDoctorCardWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        height: 120.h,
+        width: 360.w,
         margin: EdgeInsets.only(bottom: 12.h),
         padding: EdgeInsets.all(5.w),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12.r),
+          borderRadius: BorderRadius.circular(8.r),
           border: Border.all(color: AppColors.divider),
         ),
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Image inset from all card edges with all-corner radius
+
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
                 child: Image.asset(
@@ -40,15 +42,15 @@ class PopularDoctorCardWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(doctor.name, style: TextStyle(fontFamily: 'Helvetica', fontSize: 13.sp, color: AppColors.textPrimary)),
+                    Text(doctor.name, style: TextStyle(fontFamily: 'Helvetica', fontSize: 16.sp, color: AppColors.textPrimary)),
                     SizedBox(height: 2.h),
-                    Text(doctor.specialty, style: TextStyle(fontFamily: 'Helvetica', fontSize: 11.sp, color: AppColors.textSecondary)),
+                    Text(doctor.specialty, style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textSecondary)),
                     SizedBox(height: 6.h),
                     Row(
                       children: [
-                        Icon(Icons.star, size: 13.sp, color: AppColors.rating),
+                        Icon(Icons.star, size: 14.sp, color: AppColors.rating),
                         SizedBox(width: 3.w),
-                        Text('${doctor.rating}(${doctor.reviewCount} reviews)', style: TextStyle(fontFamily: 'Helvetica', fontSize: 11.sp, color: AppColors.textSecondary)),
+                        Text('${doctor.rating}(${doctor.reviewCount} reviews)', style: TextStyle(fontFamily: 'Helvetica', fontSize: 14.sp, color: AppColors.textSecondary)),
                       ],
                     ),
                     SizedBox(height: 2.h),

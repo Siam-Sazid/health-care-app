@@ -40,7 +40,7 @@ class SelectFamilyMemberDialog extends StatelessWidget {
                   'Select Family Member',
                   style: TextStyle(
                     fontFamily: 'Helvetica',
-                    fontSize: 15.sp,
+                    fontSize: 16.sp,
                     color: AppColors.textPrimary,
                   ),
                 ),
@@ -61,18 +61,18 @@ class SelectFamilyMemberDialog extends StatelessWidget {
                           ))
                       .toList(),
                 )),
-            SizedBox(height: 8.h),
+
             GestureDetector(
               onTap: () => Get.dialog(
                 CreateFamilyMemberDialog(onCreated: onCreated),
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(vertical: 6.h),
+                padding: EdgeInsets.symmetric(vertical: 2.h),
                 child: Text(
                   'Add Family Member',
                   style: TextStyle(
                     fontFamily: 'Helvetica',
-                    fontSize: 13.sp,
+                    fontSize: 12.sp,
                     color: AppColors.primary,
                   ),
                 ),
@@ -82,7 +82,7 @@ class SelectFamilyMemberDialog extends StatelessWidget {
             //SizedBox(height: 1),
             Container(
               height: 1.5,
-              width: 120.w,
+              width: 100.w,
               color: AppColors.primary,
             ),
             SizedBox(height: 12.h),
@@ -139,7 +139,7 @@ class _FamilyMemberTile extends StatelessWidget {
                       member.name,
                       style: TextStyle(
                         fontFamily: 'Helvetica',
-                        fontSize: 13.sp,
+                        fontSize: 16.sp,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -148,7 +148,7 @@ class _FamilyMemberTile extends StatelessWidget {
                       'Mobile No : ${member.mobile}',
                       style: TextStyle(
                         fontFamily: 'Helvetica',
-                        fontSize: 11.sp,
+                        fontSize: 14.sp,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -156,7 +156,7 @@ class _FamilyMemberTile extends StatelessWidget {
                       'Email : ${member.email}',
                       style: TextStyle(
                         fontFamily: 'Helvetica',
-                        fontSize: 11.sp,
+                        fontSize: 14.sp,
                         color: AppColors.textSecondary,
                       ),
                     ),
@@ -164,7 +164,7 @@ class _FamilyMemberTile extends StatelessWidget {
                       'Age : ${member.age} Year',
                       style: TextStyle(
                         fontFamily: 'Helvetica',
-                        fontSize: 11.sp,
+                        fontSize: 14.sp,
                         color: AppColors.textSecondary,
                       ),
                     ),

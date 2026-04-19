@@ -9,6 +9,7 @@ class DoctorEntity {
   final int experienceYears;
   final String patientsCount;
   final String workingTime;
+  final String language;
   final String biography;
 
   const DoctorEntity({
@@ -22,6 +23,7 @@ class DoctorEntity {
     required this.experienceYears,
     required this.patientsCount,
     required this.workingTime,
+    this.language = 'English',
     required this.biography,
   });
 }

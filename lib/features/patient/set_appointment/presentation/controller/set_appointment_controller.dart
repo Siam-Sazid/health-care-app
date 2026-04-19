@@ -10,10 +10,12 @@ class SetAppointmentController extends GetxController {
 
   // Date selection
   final months = const <String>[
-    'August', 'September', 'October', 'November', 'December',
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
   ];
-  final selectedMonthIndex = 3.obs; // November by default
-  final selectedDate = Rx<DateTime>(DateTime(2026, 11, 5));
+  final selectedYear = DateTime.now().year.obs;
+  final selectedMonthIndex = (DateTime.now().month - 1).obs;
+  late final Rx<DateTime> selectedDate;
 
   // Time slots
   final timeSlots = const <String>[
@@ -34,6 +36,8 @@ class SetAppointmentController extends GetxController {
   void onInit() {
     super.onInit();
     doctor = Get.arguments as DoctorEntity;
+    final now = DateTime.now();
+    selectedDate = Rx<DateTime>(DateTime(now.year, now.month, now.day));
     _loadDefaultData();
   }
 
@@ -58,12 +62,15 @@ class SetAppointmentController extends GetxController {
     contactController.text = '+9901223333';
   }
 
+  void onYearSelected(int year) {
+    selectedYear.value = year;
+    selectedDate.value = DateTime(year, selectedDate.value.month, 1);
+  }
+
   void onMonthSelected(int index) {
     selectedMonthIndex.value = index;
-    // Map index to month number: index 0 = August (8), 3 = November (11), etc.
-    final month = 8 + index;
-    final clampedMonth = month.clamp(1, 12);
-    selectedDate.value = DateTime(2026, clampedMonth, 1);
+    final month = index + 1;
+    selectedDate.value = DateTime(selectedYear.value, month, 1);
   }
 
   void onDateSelected(DateTime date) {
@@ -75,8 +82,8 @@ class SetAppointmentController extends GetxController {
   }
 
   List<DateTime> getDatesForSelectedMonth() {
-    final month = selectedDate.value.month;
-    final year = selectedDate.value.year;
+    final month = selectedMonthIndex.value + 1;
+    final year = selectedYear.value;
     final daysInMonth = DateUtils.getDaysInMonth(year, month);
     return List.generate(daysInMonth, (i) => DateTime(year, month, i + 1));
   }
@@ -100,8 +107,11 @@ class SetAppointmentController extends GetxController {
   }
 
   void pickMedicalDocument() {
-    // File picker integration point — wire up file_picker package later
     medicalDocumentPath.value = 'medical_report.pdf';
+  }
+
+  void pickCameraImage() {
+    medicalDocumentPath.value = 'camera_capture.jpg';
   }
 
   void onBookAppointment() {

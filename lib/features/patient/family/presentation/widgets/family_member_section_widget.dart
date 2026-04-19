@@ -43,20 +43,20 @@ class FamilyMemberSectionWidget extends StatelessWidget {
             )),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
                   member == null ? 'Add Family Member' : 'Change Family Member',
                   style: TextStyle(
                     fontFamily: 'Helvetica',
-                    fontSize: 13.sp,
+                    fontSize: 12.sp,
                     color: AppColors.primary,
                   ),
                 ),
                 SizedBox(height: 1.h), // 👈 GAP between text & underline
                 Container(
                   height: 1.5,
-                  width: 140.w, // 👈 adjust OR make dynamic
+                  width: 120.w, // 👈 adjust OR make dynamic
                   color: AppColors.primary,
                 ),
               ],
