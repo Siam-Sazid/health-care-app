@@ -8,5 +8,6 @@ class AppointmentModel extends AppointmentEntity {
     super.specialty,
     super.title,
     required super.dateTime,
+    super.isJoined = false,
   });
 }

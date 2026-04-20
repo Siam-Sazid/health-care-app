@@ -6,6 +6,7 @@ class DoctorAppointmentEntity {
   final String condition;
   final DateTime appointmentDateTime;
   final DoctorAppointmentStatus status;
+  final bool isJoined;
 
   const DoctorAppointmentEntity({
     required this.id,
@@ -13,5 +14,6 @@ class DoctorAppointmentEntity {
     required this.condition,
     required this.appointmentDateTime,
     required this.status,
+    this.isJoined = false,
   });
 }

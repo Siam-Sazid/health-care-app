@@ -5,11 +5,13 @@ class MyAppointmentEntity {
   final DoctorEntity doctor;
   final DateTime dateTime;
   final bool isUpcoming;
+  final bool isJoined;
 
   const MyAppointmentEntity({
     required this.id,
     required this.doctor,
     required this.dateTime,
     required this.isUpcoming,
+    this.isJoined = false,
   });
 }

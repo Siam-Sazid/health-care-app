@@ -97,7 +97,7 @@ class DoctorAppointmentScreen extends GetView<DoctorAppointmentController> {
             condition: appt.condition,
             appointmentDateTime: appt.appointmentDateTime,
             isNew: isNew,
-            onJoin: isNew ? () => controller.joinAppointment(appt.id) : null,
+            onJoin: isNew ? (appt.isJoined ? null : () => controller.joinAppointment(appt.id)) : null,
             onCancel: isNew ? () => controller.showCancelReason(appt.id) : null,
             onWritePrescription: !isNew
                 ? () => controller.openWritePrescription(appt.id)

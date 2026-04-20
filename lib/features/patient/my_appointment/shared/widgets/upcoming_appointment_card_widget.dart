@@ -6,8 +6,8 @@ import '../../domain/entities/my_appointment_entity.dart';
 class UpcomingAppointmentCardWidget extends StatelessWidget {
   final MyAppointmentEntity appointment;
   final String formattedDateTime;
-  final VoidCallback onTap;
-  final VoidCallback onJoin;
+  final VoidCallback? onTap;
+  final VoidCallback? onJoin;
 
   const UpcomingAppointmentCardWidget({
     super.key,
@@ -83,7 +83,7 @@ class UpcomingAppointmentCardWidget extends StatelessWidget {
               child: Container(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: onJoin != null ? AppColors.primary : const Color(0xFF8E8E8E),
                   borderRadius: BorderRadius.circular(20.r),
                 ),
                 child: Text(

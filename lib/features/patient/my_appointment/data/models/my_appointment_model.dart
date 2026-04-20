@@ -7,5 +7,6 @@ class MyAppointmentModel extends MyAppointmentEntity {
     required super.doctor,
     required super.dateTime,
     required super.isUpcoming,
+    super.isJoined = false,
   });
 }

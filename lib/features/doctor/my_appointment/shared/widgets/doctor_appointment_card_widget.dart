@@ -68,8 +68,8 @@ class DoctorAppointmentCardWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (isNew && onJoin != null)
-                      _JoinButton(onTap: onJoin!),
+                    if (isNew)
+                      _JoinButton(onTap: onJoin),
                   ],
                 ),
                 SizedBox(height: 3.h),
@@ -132,7 +132,7 @@ class DoctorAppointmentCardWidget extends StatelessWidget {
 }
 
 class _JoinButton extends StatelessWidget {
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   const _JoinButton({required this.onTap});
 
   @override
@@ -142,7 +142,7 @@ class _JoinButton extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 6.h),
         decoration: BoxDecoration(
-          color: AppColors.primary,
+          color: onTap != null ? AppColors.primary : const Color(0xFF8E8E8E),
           borderRadius: BorderRadius.circular(20.r),
         ),
         child: Text(

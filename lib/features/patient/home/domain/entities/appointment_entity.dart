@@ -7,6 +7,7 @@ class AppointmentEntity {
   final String? specialty;
   final String? title;
   final DateTime dateTime;
+  final bool isJoined;
 
   const AppointmentEntity({
     required this.id,
@@ -15,5 +16,6 @@ class AppointmentEntity {
     this.specialty,
     this.title,
     required this.dateTime,
+    this.isJoined = false,
   });
 }

@@ -74,7 +74,10 @@ class _DoctorAppointmentCard extends StatelessWidget {
             onTap: onJoin,
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
-              decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(20.r)),
+              decoration: BoxDecoration(
+                color: onJoin != null ? AppColors.primary : const Color(0xFF8E8E8E),
+                borderRadius: BorderRadius.circular(20.r),
+              ),
               child: Text('Join', style: TextStyle(fontFamily: 'Helvetica', fontSize: 12.sp, color: Colors.white)),
             ),
           ),

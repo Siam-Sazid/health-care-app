@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../../core/utils/app_colors.dart';
 import '../../../../../core/utils/app_images.dart';
+import '../../../../doctor/my_appointment/shared/widgets/doctor_appointment_card_widget.dart';
 import '../../shared/widgets/appointments_bar_chart_widget.dart';
 import '../../shared/widgets/doctor_bottom_nav_bar.dart';
 import '../../shared/widgets/doctor_stat_card_widget.dart';
@@ -213,11 +214,12 @@ class DoctorHomeScreen extends GetView<DoctorHomeController> {
           }
           return Column(
             children: appointments
-                .map((a) => _AppointmentItem(
+                .map((a) => DoctorAppointmentCardWidget(
                       patientName: a.patientName,
-                      time: a.time,
-                      date: a.date,
-                      type: a.type,
+                      condition: a.condition,
+                      appointmentDateTime: a.dateTime,
+                      isNew: true,
+                      onJoin: a.isJoined ? null : () => controller.joinAppointment(a.id),
                     ))
                 .toList(),
           );
@@ -293,79 +295,3 @@ class _EmptyAppointments extends StatelessWidget {
   }
 }
 
-class _AppointmentItem extends StatelessWidget {
-  final String patientName;
-  final String time;
-  final String date;
-  final String type;
-
-  const _AppointmentItem({
-    required this.patientName,
-    required this.time,
-    required this.date,
-    required this.type,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(bottom: 10.h),
-      padding: EdgeInsets.all(14.w),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.divider),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 20.r,
-            backgroundColor: AppColors.primary50,
-            child: Icon(Icons.person, color: AppColors.primary, size: 20.sp),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  patientName,
-                  style: TextStyle(
-                    fontFamily: 'Helvetica',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                SizedBox(height: 2.h),
-                Text(
-                  '$date • $time',
-                  style: TextStyle(
-                    fontFamily: 'Helvetica',
-                    fontSize: 12.sp,
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-            decoration: BoxDecoration(
-              color: AppColors.primary50,
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: Text(
-              type,
-              style: TextStyle(
-                fontFamily: 'Helvetica',
-                fontSize: 11.sp,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}

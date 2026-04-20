@@ -66,6 +66,8 @@ class DoctorHomeController extends GetxController {
 
   void onTotalEarningTapped() => Get.toNamed(RouteNames.earningWithdraw);
 
+  void joinAppointment(String id) => Get.toNamed(RouteNames.videoCall);
+
   void addSlot(String slot) {
     final current = List<String>.from(schedule.value.slots);
     if (current.contains(slot)) return;

@@ -7,5 +7,6 @@ class DoctorAppointmentModel extends DoctorAppointmentEntity {
     required super.condition,
     required super.appointmentDateTime,
     required super.status,
+    super.isJoined = false,
   });
 }

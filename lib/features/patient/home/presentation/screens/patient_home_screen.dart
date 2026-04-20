@@ -126,7 +126,7 @@ class PatientHomeScreen extends GetView<PatientHomeController> {
                         padding: EdgeInsets.only(bottom: 10.h),
                         child: AppointmentCardWidget(
                           appointment: a,
-                          onJoin: () => Get.toNamed(RouteNames.videoCall),
+                          onJoin: a.isJoined ? null : () => Get.toNamed(RouteNames.videoCall),
                         ),
                       ))
                   .toList(),

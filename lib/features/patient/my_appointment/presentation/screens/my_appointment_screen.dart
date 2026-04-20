@@ -98,7 +98,7 @@ class MyAppointmentScreen extends GetView<MyAppointmentController> {
                   appointment: apt,
                   formattedDateTime: controller.formatDateTime(apt.dateTime),
                   onTap: () => controller.onDoctorTapped(apt),
-                  onJoin: () => controller.onJoin(apt),
+                  onJoin: apt.isJoined ? null : () => controller.onJoin(apt),
                 ),
               )),
           SizedBox(height: 6.h),
