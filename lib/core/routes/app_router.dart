@@ -63,6 +63,8 @@ import '../../features/legal/presentation/controller/legal_controller.dart';
 import '../../features/legal/presentation/screens/legal_content_screen.dart';
 import '../../features/profile/presentation/controller/profile_details_controller.dart';
 import '../../features/profile/presentation/screens/profile_details_screen.dart';
+import '../../features/profile/presentation/controller/change_password_controller.dart';
+import '../../features/profile/presentation/screens/change_password_screen.dart';
 import '../../features/doctor/webinar/presentation/controller/webinar_controller.dart';
 import '../../features/doctor/webinar/presentation/screens/webinar_screen.dart';
 import '../../features/doctor/earning/presentation/controller/earning_controller.dart';
@@ -372,6 +374,15 @@ class AppRouter {
       page: () => const ProfileDetailsScreen(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => ProfileDetailsController());
+      }),
+    ),
+
+    // ─── Change Password ──────────────────────────────────────
+    GetPage(
+      name: RouteNames.changePassword,
+      page: () => const ChangePasswordScreen(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ChangePasswordController());
       }),
     ),
 

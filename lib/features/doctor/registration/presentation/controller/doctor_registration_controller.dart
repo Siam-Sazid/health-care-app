@@ -18,6 +18,7 @@ class DoctorRegistrationController extends GetxController {
   final selectedCountryName = 'Cameroon'.obs;
   final selectedLanguageCode = 'GB'.obs;
   final selectedLanguageName = 'English'.obs;
+  final spokenLanguages = <String>[].obs;
 
   // Step 2 controllers
   final licenseNumberController = TextEditingController();
@@ -57,6 +58,23 @@ class DoctorRegistrationController extends GetxController {
   void setLanguage(String code, String name) {
     selectedLanguageCode.value = code;
     selectedLanguageName.value = name;
+  }
+
+  static const availableLanguages = [
+    'English', 'French', 'Spanish', 'Arabic', 'Portuguese',
+    'German', 'Italian', 'Chinese (Mandarin)', 'Hindi', 'Bengali',
+    'Russian', 'Japanese', 'Korean', 'Turkish', 'Swahili',
+    'Hausa', 'Yoruba', 'Amharic', 'Dutch', 'Polish',
+  ];
+
+  void addLanguage(String language) {
+    if (!spokenLanguages.contains(language)) {
+      spokenLanguages.add(language);
+    }
+  }
+
+  void removeLanguage(String language) {
+    spokenLanguages.remove(language);
   }
 
   void goToStep2() {

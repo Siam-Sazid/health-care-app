@@ -8,6 +8,7 @@ import '../../../../../shared/widgets/custom_dropdown_field.dart';
 import '../../../../../shared/widgets/custom_text_field.dart';
 import '../../../../../shared/widgets/primary_button.dart';
 import '../controller/doctor_registration_controller.dart';
+import '../widgets/spoken_languages_field.dart';
 
 class DoctorFillPersonalInfoScreen
     extends GetView<DoctorRegistrationController> {
@@ -68,6 +69,13 @@ class DoctorFillPersonalInfoScreen
               ),
             ),
             SizedBox(height: 14.h),
+            // SpokenLanguagesField(
+            //   availableLanguages:
+            //       DoctorRegistrationController.availableLanguages,
+            //   selectedLanguages: controller.spokenLanguages,
+            //   onAdd: controller.addLanguage,
+            //   onRemove: controller.removeLanguage,
+            // ),
             CountryPickerField(
               label: 'Select your preferred Language',
               initialSelection: 'GB',

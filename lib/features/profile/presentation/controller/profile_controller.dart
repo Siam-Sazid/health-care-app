@@ -107,7 +107,7 @@ class ProfileController extends GetxController {
   void onWebinar() => Get.toNamed(RouteNames.webinar);
 
   // Common
-  void onChangePassword() => Get.toNamed(RouteNames.newPassword);
+  void onChangePassword() => Get.toNamed(RouteNames.changePassword);
   void onAboutUs() => Get.toNamed(RouteNames.aboutUs, arguments: LegalType.aboutUs);
   void onTermsAndConditions() => Get.toNamed(RouteNames.termsAndConditions, arguments: LegalType.termsAndConditions);
   void onPrivacyPolicy() => Get.toNamed(RouteNames.privacyPolicy, arguments: LegalType.privacyPolicy);

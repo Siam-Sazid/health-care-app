@@ -82,6 +82,9 @@ class RouteNames {
   // Profile Details
   static const String profileDetails = '/profile-details';
 
+  // Change Password
+  static const String changePassword = '/change-password';
+
   // Legal
   static const String aboutUs = '/about-us';
   static const String privacyPolicy = '/privacy-policy';

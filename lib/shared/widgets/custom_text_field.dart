@@ -12,6 +12,7 @@ class CustomTextField extends StatelessWidget {
   final bool isPasswordVisible;
   final VoidCallback? onToggleVisibility;
   final int maxLines;
+  final Widget? prefixIcon;
 
   const CustomTextField({
     super.key,
@@ -24,6 +25,7 @@ class CustomTextField extends StatelessWidget {
     this.isPasswordVisible = false,
     this.onToggleVisibility,
     this.maxLines = 1,
+    this.prefixIcon,
   });
 
   @override
@@ -63,6 +65,7 @@ class CustomTextField extends StatelessWidget {
             color: AppColors.textPrimary,
           ),
           decoration: InputDecoration(
+            prefixIcon: prefixIcon,
             hintText: hintText,
             hintStyle: TextStyle(
               fontFamily: 'Helvetica',
