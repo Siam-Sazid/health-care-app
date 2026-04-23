@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "734564972050",
+    "project_id": "digital-healthcare-14cba",
+    "storage_bucket": "digital-healthcare-14cba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:734564972050:android:0d11a2f8f765c3b1b40acb",
+        "android_client_info": {
+          "package_name": "com.example.digital_healthcare"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "734564972050-chkqgj8e3dnape9jlu3ii05i6ifnh9o2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.digital_healthcare",
+            "certificate_hash": "6e2313180dec67933578640abc184170cf9bf9a0"
+          }
+        },
+        {
+          "client_id": "734564972050-5ggpcdp939ntl50a3qgsmdkle10tpkje.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFpI7CjAYiTZKUYqqSpvp9MnBKj2PEm0I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "734564972050-5ggpcdp939ntl50a3qgsmdkle10tpkje.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
